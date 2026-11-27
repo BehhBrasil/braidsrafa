@@ -102,6 +102,15 @@ mark{background:linear-gradient(transparent 55%,var(--pe) 55% 93%,transparent 93
 .num{display:flex;gap:46px;margin-top:30px;flex-wrap:wrap}.num div{font:500 clamp(2.6rem,6vw,4rem)/1 var(--serif);font-variation-settings:'opsz' 12}
 .num small{display:block;margin-top:8px;font:600 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
 
+.paises{margin-top:clamp(46px,6vw,76px);text-align:center}.paises p{margin:0 auto 18px;color:var(--terra)}
+.varal{overflow:hidden;position:relative;padding:8px 0 4px}.varal::before{content:"";position:absolute;left:0;right:0;top:14px;border-top:2px dashed rgba(58,42,31,.3)}
+.varal ul{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:corre 34s linear infinite}
+.varal li{width:112px;flex:0 0 112px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.varal svg{width:78px;height:52px;border-radius:6px;box-shadow:0 12px 20px -12px rgba(58,42,31,.75);transform-origin:50% 0;animation:balanca 3.2s ease-in-out infinite alternate}
+.varal li:nth-child(2n) svg{animation-delay:-1.6s}@keyframes balanca{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.varal span{font:400 .78rem var(--maq)}
+@media(prefers-reduced-motion:reduce){.varal{overflow-x:auto}}
+
 /* ── fecho com vídeo ── */
 .fim{position:relative;isolation:isolate;min-height:80svh;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 22px;overflow:hidden}
 .fim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(50,30,18,.58)}
@@ -147,8 +156,9 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .nome{fon
     <h2 class="caps">Comecei na sala da casa <span class="it"><mark>da minha avó</mark></span></h2>
     <p>Uma cadeirinha de plástico e o espelho do banheiro da minha avó, para as clientes poderem se ver. Eu estava na universidade e precisava de uma renda extra, do mesmo jeito que muitas das minhas alunas começam hoje.</p>
     <p>Sou trancista, historiadora, empresária, TEDx Speaker e vencedora do Shark Tank Brasil Creators.</p>
-    <div class="num"><div><span data-conta="6" data-pre="+" data-pos=" mil">+6 mil</span><small>alunas</small></div><div><span data-conta="13" data-pre="+">+13</span><small>países</small></div></div>
-  </div></div></section>
+    <div class="num"><div><span data-conta="6" data-pre="+" data-pos=" mil">+6 mil</span><small>alunas</small></div><div><span data-conta="10" data-pre="+">+10</span><small>países</small></div></div>
+  </div></div>
+  <div class="paises"><p class="nota">Países onde já dei aula</p><div class="varal"><ul id="bandeiras"></ul></div></div></section>
 
 <section class="fim"><video src="videos/abertura.mp4" poster="videos/abertura.jpg" autoplay muted loop playsinline preload="none"></video>
   <div class="rev"><h2 class="caps">A sua cadeira <span class="it">está esperando</span></h2><div class="par"><a class="pill" data-link="online">Aprender online</a><a class="pill" data-link="presencial">Aprender presencial</a></div></div></section>
@@ -167,7 +177,7 @@ const LINKS={
  passos:BR('Oi Rafa, estou começando como trancista e quero saber por onde começar')};
 function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];a.target='_blank';a.rel='noopener'})}
 liga(document);
-$('corre').innerHTML=Array(4).fill(['+6 mil alunas','+13 países','Turmas nos Estados Unidos e na Europa','Aulas em português, inglês e espanhol','Aulas online']).flat().map(t=>`<span>${t}</span>`).join('');
+$('corre').innerHTML=Array(4).fill(['+6 mil alunas','Mais de 10 países','Turmas nos Estados Unidos e na Europa','Aulas em português, inglês e espanhol','Aulas online']).flat().map(t=>`<span>${t}</span>`).join('');
 
 const M=[
  {b:'Quero começar do zero',e:'Primeiros passos',t:'Para quem está começando',l:['Por onde começar como trancista','Materiais para os primeiros passos','Orientação para escolher o seu caminho'],img:'img/aluna-trancando.jpg',c:'primeira trança',k:'passos',cta:'Dar o primeiro passo'},
@@ -191,6 +201,24 @@ let z=2;document.querySelectorAll('.peca').forEach(el=>{let x0,y0,dx=0,dy=0,mx,a
  el.addEventListener('pointerup',()=>arr=false);
  el.addEventListener('click',()=>{if(mx>6){mx=0;return}const f=el.classList.contains('frente');document.querySelectorAll('.peca.frente').forEach(o=>{o.classList.remove('frente');o.style.scale=''});if(!f){el.classList.add('frente');el.style.scale=el.classList.contains('msg')?'1.35':'1.15';
    const r=el.getBoundingClientRect(),ex=r.width*.18+8;el.style.transformOrigin=r.left<ex?'left center':r.right>innerWidth-ex?'right center':'center'}})});
+
+const F3=(a,b,c,h)=>h?`<path fill="${a}" d="M0 0h60v13.4H0z"/><path fill="${b}" d="M0 13.3h60v13.4H0z"/><path fill="${c}" d="M0 26.6h60V40H0z"/>`:`<path fill="${a}" d="M0 0h20v40H0z"/><path fill="${b}" d="M20 0h20v40H20z"/><path fill="${c}" d="M40 0h20v40H40z"/>`;
+const B=[
+['Brasil','<path fill="#009B3A" d="M0 0h60v40H0z"/><path fill="#FEDF00" d="M30 4l25 16-25 16L5 20z"/><circle cx="30" cy="20" r="9" fill="#002776"/><path d="M21.5 18c6-2 12-.5 17 3.5" stroke="#fff" stroke-width="1.8" fill="none"/>'],
+['Estados Unidos','<path fill="#fff" d="M0 0h60v40H0z"/>'+[0,1,2,3,4,5,6].map(i=>`<path fill="#B22234" d="M0 ${(i*6.15).toFixed(2)}h60v3.1H0z"/>`).join('')+'<path fill="#3C3B6E" d="M0 0h28v21.5H0z"/>'+[4,10,16].map(y=>[4,10,16,22].map(x=>`<circle cx="${x+1}" cy="${y+1}" r="1.2" fill="#fff"/>`).join('')).join('')],
+['Canadá','<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#D80621" d="M0 0h15v40H0zM45 0h15v40H45zM30 7l3 6 3-1.5-1.5 8 4-4 1 2.5 4.5-1-2 6 2 1.5-8 6 1 3-6-1v6h-2v-6l-6 1 1-3-8-6 2-1.5-2-6 4.5 1 1-2.5 4 4-1.500-8 3 1.5z"/>'],
+['Portugal','<path fill="#DA291C" d="M0 0h60v40H0z"/><path fill="#046A38" d="M0 0h24v40H0z"/><circle cx="24" cy="20" r="8" fill="#FFE900"/><path fill="#DA291C" d="M20 15h8v7a4 4 0 0 1-8 0z"/><path fill="#fff" d="M22 17h4v4.5a2 2 0 0 1-4 0z"/>'],
+['Espanha','<path fill="#AA151B" d="M0 0h60v40H0z"/><path fill="#F1BF00" d="M0 10h60v20H0z"/><path fill="#AA151B" d="M13 15h8v7a4 4 0 0 1-8 0z"/>'],
+['Itália',F3('#009246','#fff','#CE2B37')],
+['França',F3('#0055A4','#fff','#EF4135')],
+['Luxemburgo',F3('#EF3340','#fff','#51ADDA',1)],
+['Bélgica',F3('#111','#FDDA24','#EF3340')],
+['Holanda',F3('#AE1C28','#fff','#21468B',1)],
+['Suíça','<path fill="#DA291C" d="M0 0h60v40H0z"/><path fill="#fff" d="M26 8h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/>'],
+['Inglaterra','<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#CE1124" d="M26 0h8v40h-8zM0 16h60v8H0z"/>'],
+['Irlanda',F3('#169B62','#fff','#FF883E')]];
+const li=(b,oculto)=>`<li${oculto?' aria-hidden="true"':''}><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b[1]}</svg><span>${b[0]}</span></li>`;
+$('bandeiras').innerHTML=B.map(b=>li(b)).join('')+B.map(b=>li(b,1)).join('');
 
 function conta(el){const f=+el.dataset.conta,t0=performance.now();(function q(t){const k=Math.min(1,(t-t0)/1400);el.textContent=(el.dataset.pre||'')+Math.round(f*(1-Math.pow(1-k,3)))+(el.dataset.pos||'');if(k<1)requestAnimationFrame(q)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('[data-conta]').forEach(conta);io.unobserve(e.target)}}),{threshold:.12});
