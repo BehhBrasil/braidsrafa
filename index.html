@@ -126,11 +126,11 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .nome{fon
 <section class="entrada">
   <header class="topo"><span class="nome">Rafa Xavier</span><span class="lab">Trancista · Historiadora · Professora de tranças</span></header>
   <div class="portas">
-    <a class="porta" data-link="online"><video src="videos/aula/dedao.mp4" poster="videos/aula/dedao.jpg" autoplay muted loop playsinline></video>
-      <div class="tx"><span class="lab">Online · de onde você estiver</span><h2 class="caps">Quero aprender <span class="it">online</span></h2><p>Trancista Academy, o curso de tranças no seu ritmo.</p><span class="pill">Entrar na aula online →</span></div></a>
+    <a class="porta" href="#lousa" data-casa><video src="videos/porta-online.mp4" poster="videos/porta-online.jpg" autoplay muted loop playsinline></video>
+      <div class="tx"><span class="lab">Online · de onde você estiver</span><h2 class="caps">Quero aprender <span class="it">online</span></h2><p>Curso de tranças, mentoria e formação de professoras.</p><span class="pill">Formações e mentorias online →</span></div></a>
     <i class="divisa" aria-hidden="true"></i><i class="trancinha" aria-hidden="true"></i>
-    <a class="porta" data-link="presencial"><video src="videos/abertura.mp4" poster="videos/abertura.jpg" autoplay muted loop playsinline></video>
-      <div class="tx"><span class="lab">Presencial · Estados Unidos e Europa</span><h2 class="caps">Quero estar <span class="it">na sala de aula</span></h2><p>Turmas presenciais, com a mão na trança.</p><span class="pill" style="background:var(--terra);color:#fff">Ver turmas →</span></div></a>
+    <a class="porta" data-link="presencial"><video src="videos/porta-presencial.mp4" poster="videos/porta-presencial.jpg" autoplay muted loop playsinline></video>
+      <div class="tx"><span class="lab">Presencial · Estados Unidos e Europa</span><h2 class="caps">Quero estar <span class="it">na sala de aula</span></h2><p>Turmas presenciais, com a mão na trança.</p><span class="pill" style="background:var(--terra);color:#fff">Ver próximas turmas presenciais →</span></div></a>
   </div>
   <div class="paises"><p class="nota">+10 países onde já dei aula</p><div class="varal"><ul id="bandeiras"></ul></div></div>
 </section>
@@ -162,18 +162,18 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .nome{fon
   </div></div>
 </div></section>
 
-<section class="fim"><video src="videos/abertura.mp4" poster="videos/abertura.jpg" autoplay muted loop playsinline preload="none"></video>
-  <div class="rev"><h2 class="caps">A sua cadeira <span class="it">está esperando</span></h2><div class="par"><a class="pill" data-link="online">Aprender online</a><a class="pill" data-link="presencial">Aprender presencial</a></div></div></section>
+<section class="fim"><video src="videos/porta-presencial.mp4" poster="videos/porta-presencial.jpg" autoplay muted loop playsinline preload="none"></video>
+  <div class="rev"><h2 class="caps">A sua cadeira <span class="it">está esperando</span></h2><div class="par"><a class="pill" href="#lousa" data-casa>Formações e mentorias online</a><a class="pill" data-link="presencial">Ver próximas turmas presenciais</a></div></div></section>
 <footer><div class="nome">Rafa</div><p class="lab">Braids around the world</p></footer>
 <a class="pill esc flutua" id="flutua" href="#lousa">Escolher a minha aula</a>
 
 <script>
 const $=id=>document.getElementById(id);
-const BR=m=>'https://wa.me/553182431268?text='+encodeURIComponent(m), INT=m=>'https://wa.me/33753304498?text='+encodeURIComponent(m);
+const BR=m=>'https://wa.me/5531982431268?text='+encodeURIComponent(m), INT=m=>'https://wa.me/33753304498?text='+encodeURIComponent(m);
 // Quando cada página for publicada, troque aqui o link do WhatsApp pelo endereço dela.
 const LINKS={
  online:'https://behhbrasil.github.io/paginas/academy/',
- presencial:INT('Oi Rafa, quero saber sobre as turmas presenciais'),
+ presencial:INT('Oi Rafa, quero ver as próximas turmas presenciais'),
  mentoria:BR('Oi Rafa, quero saber sobre a mentoria de gestão de salões'),
  professoras:BR('Oi Rafa, quero entrar na lista de espera da formação para professoras'),
  passos:BR('Oi Rafa, estou começando como trancista e quero saber por onde começar')};
@@ -193,6 +193,7 @@ function abre(i){const m=M[i];[...$('chamada').children].forEach((b,j)=>b.setAtt
  $('colada').innerHTML=`<figure class="polar"><i class="fita"></i><img src="${m.img}" alt=""><figcaption>${m.c}</figcaption></figure>`;liga($('folha'))}
 $('chamada').innerHTML=M.map((m,i)=>`<button class="ficha" data-i="${i}">${m.b}</button>`).join('');
 $('chamada').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.i)};abre(0);
+document.querySelectorAll('[data-casa]').forEach(a=>a.addEventListener('click',()=>abre(1)));
 
 const P=[['f','porto-turma','Porto'],['m','IMG_5539'],['f','paris-turma','Paris'],['m','IMG_5541'],['f','londres-turma','Londres'],['m','IMG_5543'],['f','dublin-turma','Dublin'],['m','IMG_0602'],['f','milao-turma','Milão'],['m','IMG_5544']];
 const R=[-3,2.5,1.5,-2,-1.5,3,2,-2.5,-1,1.5];
