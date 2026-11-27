@@ -27,7 +27,7 @@ svg.risco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffs
 .topo{position:absolute;inset:0 0 auto;z-index:6;display:flex;flex-direction:column;align-items:center;padding:18px 16px 0;color:#fff;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.55);pointer-events:none}
 .topo .nome{font:italic 500 clamp(2rem,4vw,2.9rem)/1 var(--serif)}
 .topo .lab{margin-top:6px;font-size:.66rem}
-.portas{flex:1;display:flex;flex-direction:column;min-height:0}
+.portas{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
 .porta{position:relative;isolation:isolate;flex:1;min-height:0;display:flex;align-items:flex-end;overflow:hidden;color:#fff;text-decoration:none;transition:flex .65s cubic-bezier(.6,0,.2,1)}
 .porta video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:sepia(.18) saturate(1.1);transition:transform 1s}
 .porta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(40,28,20,.35),rgba(40,28,20,.05) 35%,rgba(40,28,20,.84));transition:background .5s}
