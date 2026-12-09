@@ -37,7 +37,8 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(33,41,18,.9) 6%,rgba(33,41,18,.28) 62%,rgba(33,41,18,.4))}
 .hero h1{font-size:clamp(2.4rem,7vw,6rem);margin:.3em 0 .45em;max-width:11em;text-shadow:0 2px 24px rgba(20,26,10,.55)}.hero .lab{color:var(--m)}.hero p{font-size:clamp(1.05rem,2vw,1.28rem);max-width:30em;margin-bottom:1.4em}
 .par{display:flex;gap:12px;flex-wrap:wrap}.pill{background:var(--m);color:var(--oliva2)}.pill.l{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85);backdrop-filter:blur(6px)}.pill.esc{background:var(--oliva2);color:var(--m)}
-.fatos{display:flex;flex-wrap:wrap;gap:12px 38px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}.fatos div{font:500 clamp(1.8rem,4vw,2.6rem)/1 var(--serif)}.fatos span{display:block;margin-top:6px;font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.fatos{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}.fatos div{font:500 clamp(1.8rem,4vw,2.6rem)/1 var(--serif)}.fatos span{display:block;margin-top:6px;font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+@media(min-width:760px){.fatos{display:flex;gap:44px}}
 .solida{background-color:var(--fundo);background-image:var(--ruido)}
 .player{display:grid;gap:30px;align-items:center}@media(min-width:900px){.player{grid-template-columns:360px 1fr;gap:72px}}
 .tela{position:relative;width:min(100%,340px);aspect-ratio:9/16;max-height:72svh;margin:0 auto;border-radius:22px;overflow:hidden;background:#232a15;box-shadow:0 30px 60px -34px rgba(47,58,28,.75)}
@@ -96,11 +97,11 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 <header class="barra" id="barra"><a href="../">← Início</a><span class="aqui">Cursos presenciais</span><a class="ir" href="#calendario">Calendário</a></header>
 
 <section class="hero"><video src="../videos/porta-presencial.mp4" poster="../videos/porta-presencial.jpg" autoplay muted loop playsinline></video>
- <div class="wrap rev" style="width:100%"><span class="lab">Estados Unidos e Europa · aulas em português, inglês e espanhol</span>
+ <div class="wrap rev" style="width:100%"><span class="lab">Estados Unidos e Europa</span>
  <h1 class="caps">Cursos <span class="it">presenciais</span> de tranças</h1>
  <p>Dois dias de aula com a Rafa: você aprende o método, treina com a professora ao seu lado e sai com a técnica na mão.</p>
  <div class="par"><a class="pill" href="#calendario">Ver o calendário</a><a class="pill l" href="#cursos">Conhecer os cursos</a></div>
- <div class="fatos"><div>4<span>cursos</span></div><div>2 dias<span>de aula e prática</span></div><div>3<span>idiomas em sala</span></div><div>+10<span>países</span></div></div></div></section>
+ <div class="fatos"><div>+6 mil<span>alunas</span></div><div>+10<span>países</span></div><div>2 dias<span>de aula e prática</span></div><div>5<span>cidades nos EUA em 2027</span></div></div></div></section>
 
 <section class="sec solida" id="metodo"><div class="wrap">
  <div class="cab rev"><span class="lab">O método</span><h2 class="caps">Veja como é a aula <span class="it">por dentro</span></h2><p>Trechos reais das nossas turmas. Toque numa etapa para ver como ela é ensinada.</p></div>
@@ -141,11 +142,11 @@ const $=id=>document.getElementById(id);
 const INT=m=>'https://wa.me/33753304498?text='+encodeURIComponent(m);
 const barra=$('barra');addEventListener('scroll',()=>barra.classList.toggle('sol',scrollY>innerHeight*.8),{passive:true});
 $('fw').href=INT('Oi Rafa, quero saber sobre os cursos presenciais');$('fw').target='_blank';
-const CL=[['Divisão em 360°','../videos/aula/metodo-divisao','A cabeça é um olhar 360. A primeira divisão não precisa ficar certinha: é uma repartição inicial para você não perder o referencial.','Turma de Paris'],
-['Desenho','../videos/aula/metodo-desenho','Curva, assimetria, desenho: primeiro você tira uma reta. O desenho vem dentro dela.','Turma de Manchester'],
+const CL=[['Divisão em 360°','../videos/aula/divisao-360','A cabeça é um olhar 360. A primeira divisão não precisa ficar certinha: é uma repartição inicial para você não perder o referencial.','Turma do Porto'],
+['Desenho','../videos/aula/metodo-desenho','Curva, assimetria, desenho: primeiro você tira uma reta. O desenho vem dentro dela.','Turma na Itália'],
 ['Posicionamento das mãos','../videos/aula/metodo-maos','Correção do movimento, de perto: o dedo entra, passa liso e firma. Não é força, é habilidade.','Turma de Manchester'],
-['Camuflagem','../videos/aula/metodo-camuflagem','O dedo passa liso, sem levar cabelo da mecha do meio. Assim a camuflagem fica limpa até o fim.','Turma da Suíça'],
-['Proporção','../videos/aula/metodo-proporcao','Métricas simétricas: se aqui tem três dedos, atrás tem três dedos. E da metade para trás a trança afunila, porque a nuca é menor.','Turma de Milão']];
+['Camuflagem','../videos/aula/metodo-proporcao','O dedo passa liso, sem levar cabelo da mecha do meio. Assim a camuflagem fica limpa até o fim.','Turma de Milão'],
+['Proporção','../videos/aula/proporcao-nuca','Métricas simétricas: se aqui tem três dedos, atrás tem três dedos. E da metade para trás a trança afunila, porque a nuca é menor.','Turma de setembro de 2025']];
 const pv=$('pv');let ci=0;$('barras').innerHTML=CL.map(()=>'<i><b></b></i>').join('');
 $('lista').innerHTML=CL.map((c,i)=>`<button data-i="${i}"><span class="n">${i+1}</span><div><h3>${c[0]}</h3><p>${c[2]}</p></div></button>`).join('');
 function tocar(i){ci=i;const c=CL[i];pv.src=c[1]+'.mp4';pv.poster=c[1]+'.jpg';pv.play().catch(()=>{});$('cap').textContent=c[0];$('onde').textContent=c[3];[...$('lista').children].forEach((b,j)=>b.classList.toggle('on',i==j));[...$('barras').children].forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0')}
