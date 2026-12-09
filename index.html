@@ -48,6 +48,7 @@ svg.risco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffs
 
 @media(max-width:859px) and (max-height:740px){.entrada{min-height:620px}.porta p{display:none}.porta .tx{padding:8px 22px 14px}.porta h2{font-size:1.65rem}.porta .pill{padding:.85em 1.2em}.topo{padding-top:10px}.topo .nome{font-size:1.6rem}.topo .lab{font-size:.56rem}}
 
+.cortina{position:fixed;inset:0;z-index:100;background:#F5EAA3;color:#2F3A1C;display:grid;place-items:center;font:italic 500 clamp(2rem,6vw,3.4rem)/1 var(--serif);transform:translateY(101%);pointer-events:none}.cortina.on{transform:none;transition:transform .6s cubic-bezier(.7,0,.2,1)}
 /* ── faixa ── */
 .faixa{background:var(--pe);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:3}
 .corre{display:flex;width:max-content;animation:corre 40s linear infinite}
@@ -176,6 +177,7 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .nome{fon
 <section class="fim"><video src="videos/porta-presencial.mp4" poster="videos/porta-presencial.jpg" autoplay muted loop playsinline preload="none"></video>
   <div class="rev"><h2 class="caps">A sua cadeira <span class="it">está esperando</span></h2><div class="par"><a class="pill" href="#lousa" data-casa>Formações e mentorias online</a><a class="pill" data-link="presencial">Ver próximas turmas presenciais</a></div></div></section>
 <footer><div class="nome">Rafa</div><p class="lab">Braids around the world</p></footer>
+<div class="cortina" id="cortina" aria-hidden="true">Cursos presenciais</div>
 <a class="pill esc flutua" id="flutua" href="#lousa">Escolher a minha aula</a>
 
 <script>
@@ -184,12 +186,12 @@ const BR=m=>'https://wa.me/5531982431268?text='+encodeURIComponent(m), INT=m=>'h
 // Quando cada página for publicada, troque aqui o link do WhatsApp pelo endereço dela.
 const LINKS={
  online:'https://behhbrasil.github.io/paginas/academy/',
- presencial:INT('Oi Rafa, quero ver as próximas turmas presenciais'),
+ presencial:'turmas/', // página dos cursos presenciais (de lá, cada data vai ao WhatsApp)
  mentoria:BR('Oi Rafa, quero saber sobre a mentoria de negócios'),
  gestao:BR('Oi Rafa, quero saber sobre gestão de salões para trancistas'),
  professoras:BR('Oi Rafa, quero entrar na lista de espera da formação para professoras'),
  passos:BR('Oi Rafa, quero saber sobre marketing e primeiros passos como trancista')};
-function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];a.target='_blank';a.rel='noopener'})}
+function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.dataset.link==='presencial'){a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();$('cortina').classList.add('on');setTimeout(()=>location.href=a.href,620)})}else{a.target='_blank';a.rel='noopener'}})}
 liga(document);
 $('corre').innerHTML=Array(4).fill(['+6 mil alunas','Mais de 10 países','Turmas nos Estados Unidos e na Europa','Aulas em português, inglês e espanhol','Aulas online']).flat().map(t=>`<span>${t}</span>`).join('');
 
