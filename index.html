@@ -102,7 +102,7 @@ svg.risco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffs
 .caderno>div{animation:none}.caderno.vira{animation:vira .55s cubic-bezier(.3,.8,.3,1)}
 @keyframes vira{0%{transform:perspective(1200px) rotateY(-14deg) scale(.97);opacity:.4}100%{transform:none;opacity:1}}
 .giz{display:flex;align-items:flex-end;gap:10px;margin:22px 0 -14px;color:var(--pe)}.giz span{font:italic 500 1.1rem var(--serif)}.giz svg{width:54px;height:36px}
-.polar figcaption{font:400 .85rem var(--maq);text-align:center;margin-top:10px}
+.polar figcaption{font:400 .85rem var(--maq);text-align:center;margin-top:10px}.colada .polar{padding-bottom:36px}
 .fita{position:absolute;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:rgba(255,184,150,.88);transform:rotate(-4deg)}
 
 @media(max-width:859px){.colada{order:-1;min-height:0;padding:30px 24px 18px}.colada .polar{width:min(100%,230px)}.colada .polar video,.colada .polar img{aspect-ratio:1}.chamada{margin:24px 0 22px}}
@@ -237,7 +237,7 @@ const M=[
 const check='<svg class="risco" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13c3 2 5 4 6 6C13 11 17 7 22 3"/></svg>';
 function abre(i){const m=M[i];[...$('chamada').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  $('folha').innerHTML=`<span class="lab">${m.e}</span><h3 class="caps">${m.t}</h3><ul>${m.l.map((x,n)=>`<li>${check.replace('d=',`style="animation-delay:${.2+n*.28}s" d=`)}<span>${x}</span></li>`).join('')}</ul><a class="pill esc" data-link="${m.k}">${m.cta} →</a>`;
- $('colada').innerHTML=`<figure class="polar"><i class="fita"></i>${m.v?`<video src="videos/${m.v}.mp4" poster="videos/${m.v}.jpg" autoplay muted loop playsinline></video>`:`<img src="${m.img}" alt="">`}<figcaption>${m.c}</figcaption></figure>`;liga($('folha'));const cd=document.querySelector('.caderno');cd.classList.remove('vira');void cd.offsetWidth;cd.classList.add('vira')}
+ $('colada').innerHTML=`<figure class="polar"><i class="fita"></i>${m.v?`<video src="videos/${m.v}.mp4" poster="videos/${m.v}.jpg" autoplay muted loop playsinline></video>`:`<img src="${m.img}" alt="">`}</figure>`;liga($('folha'));const cd=document.querySelector('.caderno');cd.classList.remove('vira');void cd.offsetWidth;cd.classList.add('vira')}
 $('chamada').innerHTML=M.map((m,i)=>`<button class="ficha" data-i="${i}"><i>${i+1}</i><span>${m.b}</span></button>`).join('');
 $('chamada').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.i)};abre(0);
 document.querySelectorAll('[data-casa]').forEach(a=>a.addEventListener('click',()=>abre(0)));
