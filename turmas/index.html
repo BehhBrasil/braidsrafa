@@ -232,6 +232,7 @@ document.querySelectorAll('.cro').forEach(f=>{const v=f.querySelector('video'),b
  b.onclick=()=>{document.querySelectorAll('.cro video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.play();f.classList.add('on-play')};
  v.onpause=()=>{if(!v.seeking)f.classList.remove('on-play')};v.onplay=()=>{f.classList.add('on-play');document.querySelectorAll('.cro video').forEach(o=>{if(o!==v)o.pause()})}});
 new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.pause()}),{threshold:.2}).observe&&document.querySelectorAll('.cro video').forEach(v=>new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:.2}).observe(v));
+$('outra').href=INT('Oi Rafa, quero saber sobre as próximas turmas na minha cidade: ');
 /* quebras de linha: palavra curta nunca fica sozinha no fim */
 (function cola(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,.fita')?2:1});let n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|\s)(a|e|é|o|as|os|um|de|da|do|das|dos|em|no|na|ou|se|já|sua|seu|mais) (?=\S)/gi,'$1$2\u00a0')}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rev').forEach(el=>io.observe(el));
