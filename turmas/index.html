@@ -94,6 +94,14 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 .falas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 18px}.fala{flex:0 0 min(270px,72vw);scroll-snap-align:start;margin:0;background:#fff;border-radius:18px;padding:10px 10px 16px;box-shadow:0 20px 34px -26px rgba(47,58,28,.7)}.fala .q{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#232a15}.fala video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fala button{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;padding:.7em 1.1em;background:#fff;color:var(--oliva2);font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.fala.tocando button{background:var(--m)}.fala blockquote{margin:12px 6px 6px;font:italic 500 1.1rem/1.3 var(--serif)}.fala figcaption{margin:0 6px;font:400 .85rem var(--maq);color:var(--oliva)}
 @media(prefers-reduced-motion:reduce){.rola{animation:none}.fita{overflow-x:auto}}
+.paises{text-align:center;background:var(--papel);padding:22px 0 14px;position:relative}.paises p{margin:0 auto 4px;color:var(--oliva);font:600 .8rem var(--sans);letter-spacing:.04em}
+.varal{overflow:hidden;position:relative;padding:8px 0 4px}.varal::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:2px dashed rgba(47,58,28,.3)}
+.varal ul{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:varal 34s linear infinite}@keyframes varal{to{transform:translateX(-50%)}}
+.varal li{width:104px;flex:0 0 104px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.varal svg{width:54px;height:36px;border-radius:6px;box-shadow:0 12px 20px -12px rgba(47,58,28,.75);transform-origin:50% 0;animation:balanca 3.2s ease-in-out infinite alternate}
+.varal li:nth-child(2n) svg{animation-delay:-1.6s}@keyframes balanca{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.varal span{font:500 .75rem/1.2 var(--sans);white-space:nowrap;color:var(--oliva2)}
+@media(prefers-reduced-motion:reduce){.varal{overflow-x:auto}.varal ul{animation:none}}
 .fim{position:relative;isolation:isolate;min-height:70svh;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 22px;overflow:hidden}.fim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:hue-rotate(-6deg)}.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(33,41,18,.62)}
 .fim h2{font-size:clamp(2.2rem,7vw,5.4rem);max-width:11em;margin:0 auto .6em}footer{background:var(--m);color:var(--oliva2);text-align:center;padding:30px 22px}footer .logo-pe{display:block;height:76px;width:auto;margin:0 auto 10px}footer a{font:700 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
 /* faixa de próximas datas, passos, dúvidas, barra fixa (10/12) */
@@ -191,6 +199,7 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 
 <section class="fim"><video src="../videos/porta-presencial.mp4" poster="../videos/porta-presencial.jpg" autoplay muted loop playsinline preload="none"></video>
  <div class="rev"><h2 class="caps">Garanta a sua vaga <span class="it">em 2027</span></h2><div class="par" style="justify-content:center"><a class="pill" href="#calendario">Escolher a minha turma</a><a class="pill l" id="fw">Falar com a Rafa</a></div></div></section>
+<div class="paises"><p>+10 países onde já dei aula</p><div class="varal"><ul id="bandeiras"></ul></div></div>
 <footer><img class="logo-pe" src="../img/marca/braidsrafa.png" alt="BraidsRafa" width="324" height="200" loading="lazy"><a href="../">← Todas as formas de aprender com a Rafa</a></footer>
 <div class="fixa" id="fixa"><a href="#calendario">Ver datas</a><a id="fz" target="_blank" rel="noopener">WhatsApp</a></div>
 
@@ -240,6 +249,7 @@ const B=[
 ['Irlanda',F3('#169B62','#fff','#FF883E')]];
 const li=(b,oculto)=>`<li${oculto?' aria-hidden="true"':''}><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b[1]}</svg><span>${b[0]}</span></li>`;
 
+const NOMES={};$('bandeiras').innerHTML=[0,1].map(o=>B.map(b=>`<li${o?' aria-hidden="true"':''}><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b[1]}</svg><span>${NOMES[b[0]]||b[0]}</span></li>`).join('')).join('');
 const flag=Object.fromEntries(B);
 function pin(p,i,R){const hx=p.x+p.dx,hy=p.y+p.dy-34;return `<g class="pin" tabindex="0" role="button" aria-label="${p.n}" data-n="${p.n}" style="--d:${.25+i*.17}s"><circle cx="${p.x}" cy="${p.y}" r="3.5" fill="#2F3A1C"/><g class="p"><path d="M${p.x} ${p.y}L${hx} ${hy}" stroke="#2F3A1C" stroke-width="2"/><g class="z"><circle cx="${hx}" cy="${hy}" r="${R+3.5}" fill="#fff" stroke="#5F6F3C" stroke-width="2"/><clipPath id="c${i}"><circle cx="${hx}" cy="${hy}" r="${R}"/></clipPath><g clip-path="url(#c${i})"><svg x="${hx-R}" y="${hy-R}" width="${R*2}" height="${R*2}" viewBox="${p.n==='Portugal'?'4 0 40 40':p.n==='Estados Unidos'?'0 0 40 40':'10 0 40 40'}" preserveAspectRatio="xMidYMid slice">${flag[p.n]}</svg></g></g></g></g>`}
 const [am,eu]=MAPA.vistas,[x1,y1,x2,y2]=MAPA.caixa;

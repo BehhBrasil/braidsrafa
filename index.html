@@ -55,7 +55,7 @@ svg.risco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffs
  .porta .tx{padding:0 20px 18px}.porta .tx>.lab{display:inline-block;background:rgba(40,28,20,.62);color:var(--pe);border-radius:99px;padding:.45em .85em;font-size:.6rem;letter-spacing:.13em;margin-bottom:10px}
  .porta h2{font-size:min(5.9vw,1.6rem);margin:0 0 .35em;line-height:1.1;white-space:nowrap;letter-spacing:.02em}.porta h2 .it{display:inline;font-size:1.08em}.porta p{font-size:min(3.6vw,.92rem);line-height:1.4;margin-bottom:12px;white-space:nowrap}.porta .pill{font-size:.66rem;padding:1em 1.25em}
  .topo{padding-top:13px}.topo .logo{height:66px}.topo .lab{max-width:none;font-size:.75rem;letter-spacing:.04em;white-space:nowrap;margin-top:5px}
- .en-btn{top:90px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;padding:.55em .9em}
+ .en-btn{top:20px;right:14px;left:auto;transform:none;white-space:nowrap;font-size:.66rem;padding:.6em .85em}.en-btn .lg{display:none}
  .porta::before{background:linear-gradient(180deg,rgba(40,28,20,.42),rgba(40,28,20,0) 34%,rgba(40,28,20,.85))}
 }
 @media(max-width:620px){.porta h2{margin-bottom:.35em}.porta .tx>p{display:block!important;white-space:nowrap;font-size:min(3.6vw,.92rem);margin-bottom:12px}}
@@ -165,7 +165,7 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .logo-pe{
 </style></head><body>
 
 <section class="entrada">
-  <a class="en-btn" href="turmas/en/" hreflang="en">Check info in English →</a>
+  <a class="en-btn" href="turmas/en/" hreflang="en"><span class="lg">Check info in </span>English →</a>
   <header class="topo"><img class="logo" src="img/marca/braidsrafa-branco.png" alt="BraidsRafa · Rafa Xavier" width="325" height="200"></header>
   <div class="portas">
     <a class="porta" href="#lousa" data-casa><video src="videos/porta-online.mp4" poster="videos/porta-online.jpg" autoplay muted loop playsinline></video>
@@ -174,7 +174,6 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .logo-pe{
     <a class="porta" data-link="presencial"><video src="videos/porta-presencial.mp4" poster="videos/porta-presencial.jpg" autoplay muted loop playsinline></video>
       <div class="tx"><h2 class="caps">Quero estar <span class="it">na sala de aula</span></h2><p>Aulas nos Estados Unidos e na Europa.</p><span class="pill" style="background:var(--terra);color:#fff">Ver próximas turmas presenciais →</span></div></a>
   </div>
-  <div class="paises"><p class="nota">+10 países onde já dei aula</p><div class="varal"><ul id="bandeiras"></ul></div></div>
 </section>
 
 <div class="faixa"><div class="corre" id="corre"></div></div>
@@ -271,7 +270,7 @@ const B=[
 ['Inglaterra','<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#CE1124" d="M26 0h8v40h-8zM0 16h60v8H0z"/>'],
 ['Irlanda',F3('#169B62','#fff','#FF883E')]];
 const li=(b,oculto)=>`<li${oculto?' aria-hidden="true"':''}><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b[1]}</svg><span>${b[0]}</span></li>`;
-$('bandeiras').innerHTML=B.map(b=>li(b)).join('')+B.map(b=>li(b,1)).join('');
+/*fim-bandeiras*/
 
 function conta(el){const f=+el.dataset.conta,t0=performance.now();(function q(t){const k=Math.min(1,(t-t0)/1400);el.textContent=(el.dataset.pre||'')+Math.round(f*(1-Math.pow(1-k,3)))+(el.dataset.pos||'');if(k<1)requestAnimationFrame(q)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('[data-conta]').forEach(conta);io.unobserve(e.target)}}),{threshold:.12});
