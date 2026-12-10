@@ -72,7 +72,7 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 @media(max-width:620px){.pill{letter-spacing:.07em;font-size:.72rem;padding:1.05em 1.2em}.cid text{font-size:27px!important}}
 .cid{cursor:pointer}.cid text{font:800 19px var(--sans);fill:#2F3A1C;paint-order:stroke;stroke:#fff;stroke-width:4px}.cid .anel{fill:#5F6F3C;opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulsa 2s ease-out infinite}@keyframes pulsa{from{transform:scale(.6);opacity:.55}to{transform:scale(2.2);opacity:0}}
 .lado .mapas{grid-template-columns:1fr!important;gap:14px}.lado .nota{color:var(--oliva2);margin-top:12px}
-.recado{position:relative;margin:26px 0 0;min-height:150px}.recado figure{position:absolute;inset:0;margin:0;background:var(--fundo);border-radius:20px 20px 20px 4px;padding:20px 22px;box-shadow:0 20px 36px -28px rgba(47,58,28,.8);opacity:0;transform:translateY(14px) rotate(-1deg);transition:opacity .6s,transform .6s}.recado figure.on{opacity:1;transform:rotate(-1deg)}
+.recado{display:none} /* 09/12: a Rafa pediu para tirar o card de recados */.recado figure{position:absolute;inset:0;margin:0;background:var(--fundo);border-radius:20px 20px 20px 4px;padding:20px 22px;box-shadow:0 20px 36px -28px rgba(47,58,28,.8);opacity:0;transform:translateY(14px) rotate(-1deg);transition:opacity .6s,transform .6s}.recado figure.on{opacity:1;transform:rotate(-1deg)}
 .recado blockquote{margin:0 0 .5em;font:italic 500 1.3rem/1.3 var(--serif)}.recado figcaption{font:400 .85rem var(--maq);color:var(--oliva)}
 @media(max-width:620px){.linha{grid-template-columns:auto 1fr}.linha .vai{grid-column:1/-1;justify-self:start}}
 .mapas{display:grid;gap:18px;text-align:left}@media(min-width:860px){.mapas{grid-template-columns:1fr 1fr;align-items:stretch}}
@@ -95,6 +95,30 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 @media(prefers-reduced-motion:reduce){.rola{animation:none}.fita{overflow-x:auto}}
 .fim{position:relative;isolation:isolate;min-height:70svh;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 22px;overflow:hidden}.fim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:hue-rotate(-6deg)}.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(33,41,18,.62)}
 .fim h2{font-size:clamp(2.2rem,7vw,5.4rem);max-width:11em;margin:0 auto .6em}footer{background:var(--m);color:var(--oliva2);text-align:center;padding:30px 22px}footer a{font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
+/* ── CELULAR: compacto ── */
+.desc{display:none}
+@media(max-width:620px){
+ .sec{padding:40px 0}.sec h2{font-size:1.85rem;margin:.15em 0 .35em}.cab{margin-bottom:18px}.cab p{display:none}.sec .lab{font-size:.68rem}
+ .hero{min-height:92svh;padding-bottom:28px}.hero h1{font-size:2.2rem}.hero p{font-size:1rem;margin-bottom:1em}.fatos{margin-top:18px;padding-top:12px;gap:10px 16px}.fatos div{font-size:1.5rem}.fatos span{margin-top:2px;font-size:.6rem}
+ /* método: etapas em botões, vídeo menor, só o texto da etapa ativa */
+ .player{gap:12px}.lista{order:-1;display:flex;flex-wrap:wrap;gap:6px}.lista button{display:block;width:auto;padding:.6em .95em;border:1.5px solid var(--oliva2);border-radius:99px;opacity:1!important}
+ .lista .n,.lista p{display:none}.lista h3{font:700 .78rem/1.2 var(--sans);text-transform:none;letter-spacing:0}.lista button.on{background:var(--oliva2);color:var(--m)}
+ .tela{width:100%;aspect-ratio:4/5;max-height:none}.cap{display:none}.desc{display:block;margin:0;font-size:.98rem;line-height:1.5;color:var(--suave)}
+ .fita{padding:10px 0}.fita img{height:104px}.fita.inv{display:none}
+ /* cursos: caderno compacto, vídeo em cima */
+ .pilulas{gap:6px;margin-bottom:14px}.pilulas button{padding:10px;font-size:.84rem;border-radius:12px}.pilulas button span{font-size:.7rem}
+ .curso .foto{order:-1;min-height:190px}.curso .tx{padding:18px 16px 20px 42px;background:var(--fundo)}.curso .tx::before{left:28px}.curso .furos{left:7px}
+ .curso .tx>.lab{display:none}.curso h3{font-size:1.45rem;margin:0 0 .4em}.curso .sub{font-size:.95rem;line-height:1.45;margin-bottom:.8em}.curso .h{font-size:.66rem;margin:0 0 .8em}.curso ul{margin-bottom:16px}.curso li{line-height:1.35;padding:.28em 0;font-size:.93rem}
+ .avisos{gap:0;margin-top:16px;border:2px dashed rgba(47,58,28,.45);border-radius:14px;padding:4px 14px}.avisos div{border:0;padding:8px 0;font-size:.82rem}.avisos div+div{border-top:1px solid rgba(47,58,28,.2)}.avisos b{margin-bottom:0}
+ /* datas: uma linha por cidade */
+ .linha{grid-template-columns:5.6em 1fr auto;gap:12px;padding:11px 0}.linha .d{font-size:.98rem;min-width:0}.linha .d small{font-size:.7rem;margin-top:1px}.linha .c{font-size:1.2rem}
+ .linha .vai{grid-column:auto;justify-self:end;font-size:0;width:38px;height:38px;padding:0;display:grid;place-items:center}.linha .vai::after{content:"→";font-size:1.05rem}
+ .datas{gap:18px}.outra{margin-top:16px;padding:18px;gap:10px}.outra h3{font-size:1.3rem}.outra p{font-size:.95rem}
+ .lado .mapas{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.lado .cartaz{flex:0 0 78%;scroll-snap-align:start}.lado .cartaz svg.m{height:210px}.lado .nota{font-size:.8rem;margin-top:6px}
+ .nota{font-size:.82rem}.datas+.nota{display:none}
+ .cro{flex-basis:62vw}.cro button{width:54px;height:54px;margin-left:-27px;font-size:1.2rem}.cro figcaption{font-size:1rem}
+ .fim{min-height:44svh;padding:48px 22px}.fim h2{font-size:2.3rem}footer{padding:20px}
+}
 .abre{position:fixed;inset:0;z-index:100;background:var(--m);animation:sobe .65s .05s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}@keyframes sobe{to{transform:translateY(-101%)}}@media(prefers-reduced-motion:reduce){.abre{display:none}}
 </style></head>
 <body>
@@ -111,7 +135,7 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 <section class="sec solida" id="metodo"><div class="wrap">
  <div class="cab rev"><span class="lab">O método</span><h2 class="caps">Veja como é a aula <span class="it">por dentro</span></h2><p>Trechos reais das nossas turmas. Toque numa etapa para ver como ela é ensinada.</p></div>
  <div class="player"><div class="tela rev"><div class="barras" id="barras"></div><div class="cap" id="cap"></div><video id="pv" muted playsinline preload="metadata"></video><span class="onde" id="onde"></span></div>
- <div class="lista rev" id="lista"></div></div></div></section>
+ <div class="lista rev" id="lista"></div><p class="desc" id="desc"></p></div></div></section>
 
 <div class="fita" aria-label="Mensagens das alunas"><div class="rola" id="fita1"></div></div>
 
@@ -127,8 +151,8 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
  <div class="cab rev"><span class="lab">Calendário 2027</span><h2 class="caps">Escolha a sua <span class="it">turma</span></h2></div>
  <div class="datas"><div><div class="agenda" id="ag"></div>
  <div class="outra rev"><div><h3 class="caps">Sua cidade <span class="it">não está na lista?</span></h3><p>Entre em contato para saber sobre as próximas datas na sua cidade.</p></div><a class="pill esc" id="outra" target="_blank" rel="noopener">Falar com a Rafa&nbsp;→</a></div></div>
- <div class="lado"><div class="mapas rev" id="mapas"></div><p class="nota" id="legenda">Mais de 10 países onde já dei aula. Toque num pin.</p><div class="recado" id="recado" aria-live="off"></div></div></div>
- <p class="nota rev" style="margin-top:24px">Europa: as turmas voltam no primeiro fim de semana de abril de 2027. Entre na lista de espera para receber as datas primeiro.</p>
+ <div class="lado"><div class="mapas rev" id="mapas"></div><p class="nota" id="legenda">Mais de 10 países onde já dei aula. Toque num pin.</p></div></div>
+ <p class="nota rev" style="margin-top:24px">Europa: as turmas acontecem em abril e maio de 2027, a partir do primeiro fim de semana de abril. Entre na lista de espera para receber as datas primeiro.</p>
 </div></section>
 
 
@@ -141,7 +165,7 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 </div></div></section>
 
 <section class="fim"><video src="../videos/porta-presencial.mp4" poster="../videos/porta-presencial.jpg" autoplay muted loop playsinline preload="none"></video>
- <div class="rev"><h2 class="caps">A sua cadeira <span class="it">está esperando</span></h2><div class="par" style="justify-content:center"><a class="pill" href="#calendario">Escolher a minha turma</a><a class="pill l" id="fw">Falar com a Rafa</a></div></div></section>
+ <div class="rev"><h2 class="caps">Vem trançar <span class="it">comigo?</span></h2><div class="par" style="justify-content:center"><a class="pill" href="#calendario">Escolher a minha turma</a><a class="pill l" id="fw">Falar com a Rafa</a></div></div></section>
 <footer><a href="../">← Todas as formas de aprender com a Rafa</a></footer>
 
 <script src="../assets/mapa.js"></script>
@@ -157,22 +181,22 @@ const CL=[['Divisão em 360°','../videos/aula/divisao-360','A cabeça é um olh
 ['Proporção','../videos/aula/proporcao-nuca','Métricas simétricas: se aqui tem três dedos, atrás tem três dedos. E da metade para trás a trança afunila, porque a nuca é menor.','Turma de setembro de 2025']];
 const pv=$('pv');let ci=0;$('barras').innerHTML=CL.map(()=>'<i><b></b></i>').join('');
 $('lista').innerHTML=CL.map((c,i)=>`<button data-i="${i}"><span class="n">${i+1}</span><div><h3>${c[0]}</h3><p>${c[2]}</p></div></button>`).join('');
-function tocar(i){ci=i;const c=CL[i];pv.src=c[1]+'.mp4';pv.poster=c[1]+'.jpg';pv.play().catch(()=>{});$('cap').textContent=c[0];$('onde').textContent=c[3];[...$('lista').children].forEach((b,j)=>b.classList.toggle('on',i==j));[...$('barras').children].forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0')}
+function tocar(i){ci=i;const c=CL[i];pv.src=c[1]+'.mp4';pv.poster=c[1]+'.jpg';pv.play().catch(()=>{});$('cap').textContent=c[0];$('onde').textContent=c[3];$('desc').textContent=c[2];[...$('lista').children].forEach((b,j)=>b.classList.toggle('on',i==j));[...$('barras').children].forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0')}
 pv.ontimeupdate=()=>{$('barras').children[ci].firstChild.style.width=(pv.currentTime/pv.duration*100)+'%'};pv.onended=()=>tocar((ci+1)%CL.length);
 $('lista').onclick=e=>{const b=e.target.closest('button');if(b)tocar(+b.dataset.i)};$('barras').onclick=e=>{const i=[...$('barras').children].indexOf(e.target.closest('i'));if(i>=0)tocar(i)};
 tocar(0);
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?pv.play().catch(()=>{}):pv.pause()),{threshold:.3}).observe(pv);
 const CUR=[
-{p:'Curso básico',q:'Para quem nunca trançou',n:'Curso básico',t:'Curso básico',t2:'do zero aos primeiros passos',sub:'Para quem nunca trançou e quer começar do jeito certo, com a técnica e os fundamentos.',h:'12 horas, ou 15 horas com prática em modelo',l:['Conceitos de trança e primeiros passos no mercado','Manuseio de materiais e produtos','Divisões e repartições básicas','Nagô com e sem alimentação','Tranças soltas: knotless, gypsy e twists','Camuflagem e finalização'],v:'../videos/caderno-zero'},
-{p:'Especialização',q:'Para quem já trança',n:'Especialização',t:'Especialização',t2:'para quem já trança',sub:'Corrigimos a técnica que você já usa e levamos o seu trabalho para outro nível.',h:'12 horas, em 2 dias',l:['Dia 1: correção dos fundamentos (camuflagem, finalização e alimentação)','Nagôs e tranças soltas','Dia 2: prática em modelo','Repartições e desenhos mais elaborados'],v:'../videos/curso-especializacao'},
-{p:'Tranças masculinas',q:'Para barbeiros e quem atende homens',n:'Tranças masculinas',t:'Tranças masculinas',t2:'para barbeiros e trancistas',sub:'Para quem atende o público masculino e quer dominar as técnicas para homens.',h:'10 horas, ou 15 horas com prática em modelo',l:['Nagô simples e nagô desenhada','Nagô com alimentação','Barrel twists','Desenhos e simetria'],v:'../videos/curso-masculino'},
-{p:'Autotrança',q:'Trançar em si mesma',n:'Autotrança',t:'Autotrança',t2:'trance o seu próprio cabelo',sub:'Para quem quer aprender a se trançar, com os movimentos certos para o seu cabelo.',h:'10 horas, em 2 dias',l:['Dia 1: fundamentos e movimentos básicos','Dia 2: prática'],img:'../img/detalhe-maos.jpg'}];
+{p:'Do zero à primeira trança',q:'Curso básico',n:'Curso básico',t:'Do zero à primeira trança',t2:'curso básico',sub:'Para quem nunca trançou e quer começar do jeito certo, com a técnica e os fundamentos.',h:'12 horas, ou 15 horas com prática em modelo',l:['Conceitos de trança e primeiros passos no mercado','Manuseio de materiais e produtos','Divisões e repartições básicas','Nagô com e sem alimentação','Tranças soltas: knotless, gypsy e twists','Camuflagem e finalização'],v:'../videos/curso-especializacao'},
+{p:'Refine a sua técnica',q:'Especialização',n:'Especialização',t:'Refine a sua técnica',t2:'especialização para quem já trança',sub:'Corrigimos a técnica que você já usa e levamos o seu trabalho para outro nível.',h:'12 horas, em 2 dias',l:['Dia 1: correção dos fundamentos (camuflagem, finalização e alimentação)','Nagôs e tranças soltas','Dia 2: prática em modelo','Repartições e desenhos mais elaborados'],v:'../videos/caderno-zero'},
+{p:'Nagô e desenho masculino',q:'Para barbeiros e trancistas',n:'Tranças masculinas',t:'Nagô e desenho masculino',t2:'para barbeiros e trancistas',sub:'Para quem atende o público masculino e quer dominar as técnicas para homens.',h:'10 horas, ou 15 horas com prática em modelo',l:['Nagô simples e nagô desenhada','Nagô com alimentação','Barrel twists','Desenhos e simetria'],v:'../videos/curso-masculino'},
+{p:'Trance você mesma',q:'Curso de autotrança',n:'Autotrança',t:'Trance você mesma',t2:'curso de autotrança',sub:'Para quem quer aprender a se trançar, com os movimentos certos para o seu cabelo.',h:'10 horas, em 2 dias',l:['Dia 1: fundamentos e movimentos básicos','Dia 2: prática'],img:'../img/detalhe-maos.jpg'}];
 $('pil').innerHTML=CUR.map((c,i)=>`<button data-i="${i}">${c.p}<span>${c.q}</span></button>`).join('');
 function curso(i){const c=CUR[i];[...$('pil').children].forEach((b,j)=>b.classList.toggle('on',i==j));
  $('curso').innerHTML=`<div class="tx"><i class="furos"></i><span class="lab">${c.q}</span><h3 class="caps">${c.t}<span class="it">${c.t2}</span></h3><p class="sub">${c.sub}</p><span class="h">${c.h}</span><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="pill esc" href="${INT('Oi Rafa, quero saber sobre o curso '+c.n.toLowerCase())}" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp&nbsp;→</a></div><div class="foto">${c.v?`<video src="${c.v}.mp4" poster="${c.v}.jpg" autoplay muted loop playsinline></video>`:`<img src="${c.img}" alt="">`}</div>`}
 $('pil').onclick=e=>{const b=e.target.closest('button');if(b)curso(+b.dataset.i)};curso(0);
 const TURMAS=[['Los Angeles','23 e 24','janeiro'],['Dallas','30 e 31','janeiro'],['Houston','20 e 21','fevereiro'],['Orlando','27 e 28','fevereiro'],['Miami','13 e 14','março']];
-$('ag').innerHTML=TURMAS.map(([c,d,m])=>`<a class="linha rev" href="${INT('Oi Rafa, quero saber sobre o curso em '+c+' ('+d+' de '+m+')')}" target="_blank" rel="noopener"><span class="d">${d}<small>${m} · 2027</small></span><span class="c">${c}</span><span class="vai">Quero a vaga →</span></a>`).join('')+`<a class="linha eu rev" href="${INT('Oi Rafa, quero entrar na lista de espera das turmas da Europa em 2027')}" target="_blank" rel="noopener"><span class="d">Abril<small>de 2027</small></span><span class="c">Europa</span><span class="vai">Lista de espera →</span></a>`;
+$('ag').innerHTML=TURMAS.map(([c,d,m])=>`<a class="linha rev" href="${INT('Oi Rafa, quero saber sobre o curso em '+c+' ('+d+' de '+m+')')}" target="_blank" rel="noopener"><span class="d">${d}<small>${m} · 2027</small></span><span class="c">${c}</span><span class="vai">Quero a vaga →</span></a>`).join('')+`<a class="linha eu rev" href="${INT('Oi Rafa, quero entrar na lista de espera das turmas da Europa em 2027')}" target="_blank" rel="noopener"><span class="d">Abril e maio<small>2027</small></span><span class="c">Europa</span><span class="vai">Lista de espera →</span></a>`;
 const F3=(a,b,c,h)=>h?`<path fill="${a}" d="M0 0h60v13.4H0z"/><path fill="${b}" d="M0 13.3h60v13.4H0z"/><path fill="${c}" d="M0 26.6h60V40H0z"/>`:`<path fill="${a}" d="M0 0h20v40H0z"/><path fill="${b}" d="M20 0h20v40H20z"/><path fill="${c}" d="M40 0h20v40H40z"/>`;
 const B=[
 ['Brasil','<path fill="#009B3A" d="M0 0h60v40H0z"/><path fill="#FEDF00" d="M30 4l25 16-25 16L5 20z"/><circle cx="30" cy="20" r="9" fill="#002776"/><path d="M21.5 18c6-2 12-.5 17 3.5" stroke="#fff" stroke-width="1.8" fill="none"/>'],
@@ -208,10 +232,6 @@ document.querySelectorAll('.cro').forEach(f=>{const v=f.querySelector('video'),b
  b.onclick=()=>{document.querySelectorAll('.cro video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.play();f.classList.add('on-play')};
  v.onpause=()=>{if(!v.seeking)f.classList.remove('on-play')};v.onplay=()=>{f.classList.add('on-play');document.querySelectorAll('.cro video').forEach(o=>{if(o!==v)o.pause()})}});
 new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.pause()}),{threshold:.2}).observe&&document.querySelectorAll('.cro video').forEach(v=>new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:.2}).observe(v));
-/* recados que se alternam ao lado das datas */
-const REC=[VOZ[0],VOZ[2],VOZ[5],VOZ[1]];$('recado').innerHTML=REC.map(([,n,t],i)=>`<figure class="${i?'':'on'}"><blockquote>“${t}”</blockquote><figcaption>${n}</figcaption></figure>`).join('');
-let ri=0;setInterval(()=>{const f=$('recado').children;f[ri].classList.remove('on');ri=(ri+1)%f.length;f[ri].classList.add('on')},4200);
-$('outra').href=INT('Oi Rafa, quero saber sobre as próximas turmas na minha cidade: ');
 /* quebras de linha: palavra curta nunca fica sozinha no fim */
 (function cola(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,.fita')?2:1});let n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|\s)(a|e|é|o|as|os|um|de|da|do|das|dos|em|no|na|ou|se|já|sua|seu|mais) (?=\S)/gi,'$1$2\u00a0')}})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rev').forEach(el=>io.observe(el));
