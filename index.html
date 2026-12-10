@@ -219,8 +219,8 @@ const BR=m=>'https://wa.me/5531982431268?text='+encodeURIComponent(m), INT=m=>'h
 const LINKS={
  online:'https://behhbrasil.github.io/paginas/academy/',
  presencial:'turmas/', // página dos cursos presenciais (de lá, cada data vai ao WhatsApp)
- mentoria:BR('Oi Rafa, quero saber sobre a mentoria de negócios'),
- gestao:BR('Oi Rafa, quero saber sobre gestão de salões para trancistas'),
+ mentoria:'https://behhbrasil.github.io/mentoria-salao/mentoria.html',
+ gestao:'https://behhbrasil.github.io/paginas/masterclass-2027/',
  professoras:BR('Oi Rafa, quero entrar na lista de espera da formação para professoras'),
  passos:BR('Oi Rafa, quero saber sobre marketing e primeiros passos como trancista')};
 function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.dataset.link==='presencial'){a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();$('cortina').classList.add('on');setTimeout(()=>location.href=a.href,620)})}else{a.target='_blank';a.rel='noopener'}})}
@@ -228,12 +228,12 @@ liga(document);
 $('corre').innerHTML=Array(4).fill(['+6 mil alunas','Mais de 10 países','Turmas nos Estados Unidos e na Europa','Aulas em português, inglês e espanhol','Aulas online']).flat().map(t=>`<span>${t}</span>`).join('');
 
 const M=[
- {b:'Trancista Academy · curso online',e:'Online · Trancista Academy',t:'Curso online',l:['Quero aprender de casa','No seu ritmo','De onde você estiver'],v:'porta-online',c:'aula de casa',k:'online',cta:'Conhecer o curso online'},
- {b:'Formação de professoras de tranças',e:'Em breve',t:'Formação de professoras',l:['Para quem já trança','Para quem quer dar aula','Lista de espera aberta'],img:'img/lisboa-certificado.jpg',c:'dia de certificado',k:'professoras',cta:'Entrar na lista de espera'},
- {b:'Cursos presenciais · EUA e Europa',e:'Europa e Estados Unidos',t:'Cursos presenciais',l:['Do zero à primeira trança','Refine a sua técnica','Nagô e desenho masculino','Trance você mesma'],v:'porta-presencial',c:'dentro da turma',k:'presencial',cta:'Ver próximas turmas'},
- {b:'Primeiros passos e marketing para trancistas',e:'Para quem está começando',t:'Marketing e primeiros passos',l:['Primeiros passos como trancista','Marketing para trancistas'],v:'caderno-zero',c:'primeiras tranças',k:'passos',cta:'Quero começar'},
- {b:'Gestão de salões de tranças',e:'Para quem tem salão',t:'Gestão de salões',l:['Para trancistas donas de salão','Para quem está montando o seu'],img:'img/rafa-cliente.jpg',c:'no salão',k:'gestao',cta:'Saber sobre gestão'},
- {b:'Mentoria de negócios com a Rafa',e:'Mentoria',t:'Mentoria de negócios',l:['Com a Rafa','Para trancistas que querem cuidar do negócio'],img:'img/rafa-sorrindo.jpg',c:'com a Rafa',k:'mentoria',cta:'Quero a mentoria'}];
+ {b:'Trancista Academy · curso online',e:'Curso online · no seu ritmo',t:'Trancista Academy',l:['Técnica do fundamento ao acabamento','Aulas em vídeo e plantões de dúvidas ao vivo','Estude de onde estiver'],v:'porta-online',c:'aula de casa',k:'online',cta:'Conhecer o curso'},
+ {b:'Formação de professoras de tranças',e:'Formação de professoras',t:'Em breve',l:['Para quem já trança','Para quem quer começar a dar aula','Lista de espera aberta'],img:'img/lisboa-certificado.jpg',c:'dia de certificado',k:'professoras',cta:'Entrar na lista'},
+ {b:'Cursos presenciais · EUA e Europa',e:'Turmas de 2 dias · 2027',t:'Os quatro cursos',l:['Do zero à primeira trança','Refine a sua técnica','Nagô e desenho masculino','Trance você mesma'],v:'porta-presencial',c:'dentro da turma',k:'presencial',cta:'Ver turmas e datas'},
+ {b:'Primeiros passos e marketing para trancistas',e:'Para quem está começando',t:'Marketing e primeiros passos',l:['Para quem quer começar a atender','Para quem quer divulgar o próprio trabalho','Tire as suas dúvidas com a equipe'],v:'caderno-zero',c:'primeiras tranças',k:'passos',cta:'Falar com a equipe'},
+ {b:'Gestão de salões de tranças',e:'Ao vivo · 10 de janeiro',t:'Planejamento 2027',l:['O ano do seu salão planejado numa tarde','Dinheiro, semana, clientes e posts organizados','Modelos prontos para preencher'],img:'img/rafa-cliente.jpg',c:'no salão',k:'gestao',cta:'Ver a masterclass'},
+ {b:'Mentoria de negócios com a Rafa',e:'Mentoria 2027',t:'Salão Inteligente',l:['Monte o sistema com a Rafa em 3 meses de acompanhamento','Ou deixe o time implementar no seu salão','Agenda, financeiro, preço e estoque organizados'],img:'img/rafa-sorrindo.jpg',c:'com a Rafa',k:'mentoria',cta:'Conhecer a mentoria'}];
 const check='<svg class="risco" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13c3 2 5 4 6 6C13 11 17 7 22 3"/></svg>';
 function abre(i){const m=M[i];[...$('chamada').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
  $('folha').innerHTML=`<span class="lab">${m.e}</span><h3 class="caps">${m.t}</h3><ul>${m.l.map((x,n)=>`<li>${check.replace('d=',`style="animation-delay:${.2+n*.28}s" d=`)}<span>${x}</span></li>`).join('')}</ul><a class="pill esc" data-link="${m.k}">${m.cta} →</a>`;
