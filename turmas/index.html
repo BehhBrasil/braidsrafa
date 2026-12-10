@@ -26,18 +26,18 @@ svg.risco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffs
 :root{--m:#F5EAA3;--sal:#C9D4B4;--oliva:#5F6F3C;--oliva2:#2F3A1C;--fundo:#FBF7E4;--papel:#FBF7E4;--creme:#F1EBCB;--pe:#F5EAA3;--terra:#5F6F3C;--suave:#5C5A45}
 html{overflow-x:clip}body{background:var(--fundo)}
 p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase}
-.nota{font:400 .95rem/1.55 var(--maq);max-width:46em}
+.nota{font:400 .95rem/1.55 var(--sans);max-width:46em}
 .sec{padding:clamp(64px,9vw,112px) 0}.sec h2{font-size:clamp(2.1rem,5.4vw,4.2rem);margin:.2em 0 .45em}.sec .lab{color:var(--oliva)}.cab{max-width:40em;margin-bottom:30px}.cab p{margin:.7em 0 0;font-size:1.08rem;color:var(--suave)}
 .barra{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 18px;color:#fff;transition:background .3s,color .3s}
 .barra.sol{background:rgba(245,234,163,.96);color:var(--oliva2);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(47,58,28,.18)}
-.barra a,.barra .aqui{color:inherit;text-decoration:none;font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase}.barra .dir{justify-self:end;display:flex;gap:8px;align-items:center}.barra .lng{border:1.5px solid currentColor;border-radius:99px;padding:.7em .85em}.barra .ir{background:var(--m);color:var(--oliva2);border-radius:99px;padding:.85em 1.15em}
-@media(max-width:560px){.barra .aqui{font-size:.62rem}}
+.barra a,.barra .aqui{color:inherit;text-decoration:none;font:700 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase}.barra .dir{justify-self:end;display:flex;gap:8px;align-items:center}.barra .lng{border:1.5px solid currentColor;border-radius:99px;padding:.7em .85em}.barra .ir{background:var(--m);color:var(--oliva2);border-radius:99px;padding:.85em 1.15em}
+@media(max-width:560px){.barra .aqui{display:none}.barra{grid-template-columns:1fr auto}}.barra a{white-space:nowrap}
 .hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 max(8vh,56px);color:#fff;overflow:hidden;background:#232a15}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:sepia(.1) saturate(1.05) hue-rotate(-6deg)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(33,41,18,.9) 6%,rgba(33,41,18,.28) 62%,rgba(33,41,18,.4))}
 .hero h1{font-size:clamp(2.4rem,7vw,6rem);margin:.3em 0 .45em;max-width:11em;text-shadow:0 2px 24px rgba(20,26,10,.55)}.hero .lab{color:var(--m)}.hero p{font-size:clamp(1.05rem,2vw,1.28rem);max-width:30em;margin-bottom:1.4em}
 .par{display:flex;gap:12px;flex-wrap:wrap}.pill{background:var(--m);color:var(--oliva2)}.pill.l{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85);backdrop-filter:blur(6px)}.pill.esc{background:var(--oliva2);color:var(--m)}
-.fatos{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}.fatos div{font:500 clamp(1.8rem,4vw,2.6rem)/1 var(--serif)}.fatos span{display:block;margin-top:6px;font:600 .66rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.fatos{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}.fatos div{font:500 clamp(1.8rem,4vw,2.6rem)/1 var(--serif)}.fatos span{display:block;margin-top:6px;font:600 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
 @media(min-width:760px){.fatos{display:flex;gap:44px}}
 .solida{background-color:var(--fundo);background-image:var(--ruido)}
 .player{display:grid;gap:30px;align-items:center}@media(min-width:900px){.player{grid-template-columns:360px 1fr;gap:72px}}
@@ -45,7 +45,7 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 .tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tela::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,41,18,.6),transparent 34%,transparent 70%,rgba(33,41,18,.55));pointer-events:none}
 .barras{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;gap:5px}.barras i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4);overflow:hidden;cursor:pointer}.barras i b{display:block;height:100%;width:0;background:#fff}
 .cap{position:absolute;top:26px;left:16px;right:16px;z-index:2;color:#fff;font:500 1.15rem/1.2 var(--serif);text-transform:uppercase;letter-spacing:.06em}
-.som{position:absolute;right:12px;bottom:12px;z-index:2;border:0;border-radius:99px;padding:.7em 1em;background:#fff;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oliva2);cursor:pointer}.onde{position:absolute;left:14px;bottom:18px;z-index:2;color:#fff;font:400 .78rem var(--maq)}
+.som{position:absolute;right:12px;bottom:12px;z-index:2;border:0;border-radius:99px;padding:.7em 1em;background:#fff;font:700 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oliva2);cursor:pointer}.onde{position:absolute;left:14px;bottom:18px;z-index:2;color:#fff;font:500 .8rem var(--sans)}
 .lista button{all:unset;cursor:pointer;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid rgba(47,58,28,.22);width:100%;box-sizing:border-box}
 .lista .n{font:italic 500 1.6rem/1.1 var(--serif);color:var(--oliva)}.lista h3{font:500 1.3rem/1.15 var(--serif);text-transform:uppercase;letter-spacing:.05em}
 .lista p{margin:.5em 0 0;font-size:1rem;color:var(--suave);max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .4s}.lista .on p{max-height:10em;opacity:1}.lista button:not(.on){opacity:.62}
@@ -56,20 +56,20 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 .curso .tx{padding:clamp(24px,4vw,44px) clamp(22px,4vw,40px) clamp(24px,4vw,44px) clamp(52px,6vw,66px);position:relative;background:repeating-linear-gradient(var(--fundo) 0 31px,#E5E0B8 31px 32px)}
 .curso .tx::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(95,111,60,.55)}.curso .furos{position:absolute;left:9px;top:20px;bottom:20px;width:13px;background:radial-gradient(circle,var(--oliva) 0 5.5px,transparent 6px) 0 0/13px 44px}
 .curso h3 .it{display:block;font-size:.68em;margin-top:.1em;text-transform:none}.curso h3{font-size:clamp(1.7rem,3.3vw,2.5rem);margin:.25em 0 .4em;line-height:1.08}.curso .sub{font-size:1.05rem;color:var(--suave);line-height:32px;margin-bottom:.6em}
-.curso .h{display:inline-block;background:var(--m);padding:.5em 1em;border-radius:99px;font:600 .74rem var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:.2em 0 1em}
+.curso .h{display:inline-block;white-space:nowrap;background:var(--m);padding:.5em 1em;border-radius:99px;font:600 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:.2em 0 1em}
 .curso ul{list-style:none;padding:0;margin:0 0 24px}.curso li{display:grid;grid-template-columns:24px 1fr;gap:8px;line-height:32px}.curso li::before{content:"✓";color:var(--oliva);font-weight:800}
 .curso .foto{min-height:280px;position:relative;background:#232a15}.curso .foto video,.curso .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.avisos{display:grid;gap:12px;margin-top:28px}@media(min-width:760px){.avisos{grid-template-columns:repeat(3,1fr)}}.avisos div{border:2px dashed rgba(47,58,28,.45);border-radius:14px;padding:14px 16px;font:400 .93rem/1.5 var(--maq)}.avisos b{display:block;font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3em;color:var(--oliva)}
+.avisos{display:grid;gap:12px;margin-top:28px}@media(min-width:760px){.avisos{grid-template-columns:repeat(3,1fr)}}.avisos div{border:2px dashed rgba(47,58,28,.45);border-radius:14px;padding:14px 16px;font:400 .95rem/1.5 var(--sans)}.avisos b{display:block;font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3em;color:var(--oliva)}
 .cal{background-color:var(--sal);background-image:var(--ruido);color:var(--oliva2)}.cal .lab{color:var(--oliva2)}
 .agenda{margin-top:0}.linha{display:grid;grid-template-columns:auto 1fr auto;gap:6px 22px;align-items:center;border-bottom:1px solid rgba(47,58,28,.35);padding:20px 0;text-decoration:none;color:inherit;transition:padding .3s}.linha:hover{padding-left:12px}
 .linha .d{font:800 clamp(1.15rem,2.4vw,1.5rem)/1.15 var(--sans);min-width:4.6em;letter-spacing:-.01em}.linha .d small{display:block;font:600 .78rem var(--sans);color:var(--oliva2);margin-top:3px;letter-spacing:.04em}
 .linha .c{font:900 clamp(1.5rem,3.4vw,2.3rem)/1.1 var(--sans);letter-spacing:-.02em}
-.linha .vai{font:700 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--oliva2);color:var(--m);border-radius:99px;padding:.9em 1.2em;white-space:nowrap}
+.linha .vai{font:700 .75rem var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--oliva2);color:var(--m);border-radius:99px;padding:.9em 1.2em;white-space:nowrap}
 .linha.sel{background:rgba(255,255,255,.55);padding-left:14px;padding-right:14px;border-radius:14px}
 .datas{display:grid;gap:30px}@media(min-width:980px){.datas{grid-template-columns:1.15fr .85fr;align-items:start;gap:44px}}
 .outra{display:grid;gap:14px;margin-top:26px;background:var(--fundo);border-radius:22px;padding:24px}.outra h3{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:.4em}.outra p{margin:0}.outra .pill{justify-self:start}
 .eua{background:#fff;padding:10px 10px 8px;box-shadow:0 24px 44px -28px rgba(47,58,28,.7);margin:0;transform:rotate(.8deg)}.eua svg{width:100%;display:block;background:#F3EFD6}.eua figcaption{font:400 .85rem var(--maq);text-align:center;padding-top:8px}
-@media(max-width:620px){.pill{letter-spacing:.07em;font-size:.72rem;padding:1.05em 1.2em}.cid text{font-size:27px!important}}
+@media(max-width:620px){.pill{letter-spacing:.07em;font-size:.75rem;padding:1.05em 1.2em}.cid text{font-size:27px!important}}
 .cid{cursor:pointer}.cid text{font:800 19px var(--sans);fill:#2F3A1C;paint-order:stroke;stroke:#fff;stroke-width:4px}.cid .anel{fill:#5F6F3C;opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulsa 2s ease-out infinite}@keyframes pulsa{from{transform:scale(.6);opacity:.55}to{transform:scale(2.2);opacity:0}}
 .lado .mapas{grid-template-columns:1fr!important;gap:14px}.lado .nota{color:var(--oliva2);margin-top:12px}
 .recado{display:none} /* 09/12: a Rafa pediu para tirar o card de recados */.recado figure{position:absolute;inset:0;margin:0;background:var(--fundo);border-radius:20px 20px 20px 4px;padding:20px 22px;box-shadow:0 20px 36px -28px rgba(47,58,28,.8);opacity:0;transform:translateY(14px) rotate(-1deg);transition:opacity .6s,transform .6s}.recado figure.on{opacity:1;transform:rotate(-1deg)}
@@ -89,51 +89,65 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 .fita{overflow:hidden;background:var(--oliva2);padding:18px 0}.rola{display:flex;width:max-content;gap:14px;animation:corre 60s linear infinite}.fita.inv .rola{animation-direction:reverse}.fita img{height:150px;width:auto;border-radius:12px;flex:0 0 auto}@media(min-width:900px){.fita img{height:180px}}
 .cronicas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 18px}@media(min-width:900px){.cronicas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0;padding:0}}
 .cro{position:relative;flex:0 0 min(290px,78vw);scroll-snap-align:start;margin:0;background:#fff;border-radius:20px;padding:10px 10px 14px;box-shadow:0 24px 40px -28px rgba(47,58,28,.75)}.cro video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#232a15;display:block}
-.cro button{position:absolute;left:50%;top:42%;width:68px;height:68px;margin-left:-34px;border-radius:50%;border:0;background:var(--m);color:var(--oliva2);font-size:1.5rem;cursor:pointer;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}.cro.on-play button{display:none}.cro figcaption span{display:block;font:700 .72rem var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--oliva);margin-bottom:4px}.cro figcaption{font:italic 500 1.2rem/1.25 var(--serif);margin:12px 6px 0}
+.cro button{position:absolute;left:50%;top:42%;width:68px;height:68px;margin-left:-34px;border-radius:50%;border:0;background:var(--m);color:var(--oliva2);font-size:1.5rem;cursor:pointer;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}.cro.on-play button{display:none}.cro figcaption span{display:block;font:700 .72rem var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--oliva);margin-bottom:4px;font-size:.75rem}.cro figcaption{font:italic 500 1.2rem/1.25 var(--serif);margin:12px 6px 0}
 .falas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 18px}.fala{flex:0 0 min(270px,72vw);scroll-snap-align:start;margin:0;background:#fff;border-radius:18px;padding:10px 10px 16px;box-shadow:0 20px 34px -26px rgba(47,58,28,.7)}.fala .q{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#232a15}.fala video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fala button{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;padding:.7em 1.1em;background:#fff;color:var(--oliva2);font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.fala.tocando button{background:var(--m)}.fala blockquote{margin:12px 6px 6px;font:italic 500 1.1rem/1.3 var(--serif)}.fala figcaption{margin:0 6px;font:400 .85rem var(--maq);color:var(--oliva)}
 @media(prefers-reduced-motion:reduce){.rola{animation:none}.fita{overflow-x:auto}}
 .fim{position:relative;isolation:isolate;min-height:70svh;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 22px;overflow:hidden}.fim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:hue-rotate(-6deg)}.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(33,41,18,.62)}
-.fim h2{font-size:clamp(2.2rem,7vw,5.4rem);max-width:11em;margin:0 auto .6em}footer{background:var(--m);color:var(--oliva2);text-align:center;padding:30px 22px}footer a{font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.fim h2{font-size:clamp(2.2rem,7vw,5.4rem);max-width:11em;margin:0 auto .6em}footer{background:var(--m);color:var(--oliva2);text-align:center;padding:30px 22px}footer a{font:700 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
+/* faixa de próximas datas, passos, dúvidas, barra fixa (10/12) */
+.prox{display:flex;align-items:center;gap:18px;background:var(--oliva2);color:var(--m);padding:14px 22px;overflow-x:auto;scrollbar-width:none}.prox::-webkit-scrollbar{display:none}.prox>span{font:700 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:.8}
+.prox div{display:flex;gap:8px}.prox a{white-space:nowrap;text-decoration:none;color:var(--oliva2);background:var(--m);border-radius:99px;padding:.65em 1em;font:500 .85rem var(--sans)}.prox a b{font-weight:800;margin-right:.4em}
+@media(min-width:900px){.prox{justify-content:center}}
+.passos{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}@media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr);gap:14px}}
+.passos li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.5);border-radius:14px;padding:12px 14px;font:600 1rem/1.3 var(--sans)}.passos b{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--oliva2);color:var(--m);font:500 1.1rem var(--serif)}
+.duv{background-color:var(--fundo);background-image:var(--ruido)}.faq{max-width:46em}.faq details{border-bottom:1px solid rgba(47,58,28,.25)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:600 1.08rem/1.35 var(--sans)}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font:400 1.5rem/1 var(--sans);color:var(--oliva)}.faq details[open] summary::after{content:"–"}.faq p{margin:0 0 18px;color:var(--suave)}
+.sai{display:block;font:700 .95rem var(--sans);margin:0 0 .3em}.lista .fn{display:none;font-style:normal}
+.fixa{display:none}
 /* ── CELULAR: compacto ── */
 .desc{display:none}
 @media(max-width:620px){
- .sec{padding:40px 0}.sec h2{font-size:1.85rem;margin:.15em 0 .35em}.cab{margin-bottom:18px}.cab p{display:none}.sec .lab{font-size:.68rem}
- .hero{min-height:92svh;padding-bottom:28px}.hero h1{font-size:2.2rem}.hero p{font-size:1rem;margin-bottom:1em}.fatos{margin-top:18px;padding-top:12px;gap:10px 16px}.fatos div{font-size:1.5rem}.fatos span{margin-top:2px;font-size:.6rem}
+ .sec{padding:40px 0}.sec h2{font-size:1.85rem;margin:.15em 0 .35em}.cab{margin-bottom:18px}.cab p{display:none}.sec .lab{font-size:.75rem}
+ .hero{min-height:92svh;padding-bottom:28px}.hero h1{font-size:2.2rem}.hero p{font-size:1rem;margin-bottom:1em}.fatos{margin-top:18px;padding-top:12px;gap:10px 16px}.fatos div{font-size:1.5rem}.fatos span{margin-top:2px;font-size:.75rem;letter-spacing:.1em}
  /* método: etapas em botões, vídeo menor, só o texto da etapa ativa */
  .player{gap:12px}.lista{order:-1;display:flex;flex-wrap:wrap;gap:6px}.lista button{display:block;width:auto;padding:.6em .95em;border:1.5px solid var(--oliva2);border-radius:99px;opacity:1!important}
  .lista .n,.lista p{display:none}.lista h3{font:700 .78rem/1.2 var(--sans);text-transform:none;letter-spacing:0}.lista button.on{background:var(--oliva2);color:var(--m)}
  .tela{width:100%;aspect-ratio:4/5;max-height:none}.cap{display:none}.desc{display:block;margin:0;font-size:.98rem;line-height:1.5;color:var(--suave)}
- .fita{padding:10px 0}.fita img{height:104px}.fita.inv{display:none}
+ .fita{padding:14px 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.fita::-webkit-scrollbar{display:none}.fita .rola{animation:none;padding:0 22px;gap:10px}.fita img{height:auto;width:84vw;max-height:62vw;object-fit:contain;background:#fff;scroll-snap-align:center}.fita img:nth-child(n+8){display:none}.fita.inv{display:none}
  /* cursos: caderno compacto, vídeo em cima */
- .pilulas{gap:6px;margin-bottom:14px}.pilulas button{padding:10px;font-size:.84rem;border-radius:12px}.pilulas button span{font-size:.7rem}
+ .pilulas{gap:6px;margin-bottom:14px}.pilulas button{padding:10px;font-size:.84rem;border-radius:12px}.pilulas button span{font-size:.75rem}
  .curso .foto{order:-1;min-height:190px}.curso .tx{padding:18px 16px 20px 42px;background:var(--fundo)}.curso .tx::before{left:28px}.curso .furos{left:7px}
- .curso .tx>.lab{display:none}.curso h3{font-size:1.45rem;margin:0 0 .4em}.curso .sub{font-size:.95rem;line-height:1.45;margin-bottom:.8em}.curso .h{font-size:.66rem;margin:0 0 .8em}.curso ul{margin-bottom:16px}.curso li{line-height:1.35;padding:.28em 0;font-size:.93rem}
- .avisos{gap:0;margin-top:16px;border:2px dashed rgba(47,58,28,.45);border-radius:14px;padding:4px 14px}.avisos div{border:0;padding:8px 0;font-size:.82rem}.avisos div+div{border-top:1px solid rgba(47,58,28,.2)}.avisos b{margin-bottom:0}
+ .curso .tx>.lab{display:none}.curso h3{font-size:1.45rem;margin:0 0 .4em}.curso .sub{font-size:.95rem;line-height:1.45;margin-bottom:.8em}.curso .h{font-size:.75rem;letter-spacing:.06em;margin:0 0 .8em}.curso ul{margin-bottom:16px}.curso li{line-height:1.35;padding:.28em 0;font-size:.93rem}
+ .avisos{gap:0;margin-top:16px;border:2px dashed rgba(47,58,28,.45);border-radius:14px;padding:4px 14px}.avisos div{border:0;padding:8px 0;font-size:.9rem}.avisos div+div{border-top:1px solid rgba(47,58,28,.2)}.avisos b{margin-bottom:0}
  /* datas: uma linha por cidade */
- .linha{grid-template-columns:5.6em 1fr auto;gap:12px;padding:11px 0}.linha .d{font-size:.98rem;min-width:0}.linha .d small{font-size:.7rem;margin-top:1px}.linha .c{font-size:1.2rem}
- .linha .vai{grid-column:auto;justify-self:end;font-size:0;width:38px;height:38px;padding:0;display:grid;place-items:center}.linha .vai::after{content:"→";font-size:1.05rem}
+ .linha{grid-template-columns:5.6em 1fr auto;gap:12px;padding:11px 0}.linha .d{font-size:.98rem;min-width:0}.linha .d small{font-size:.75rem;margin-top:1px}.linha .c{font-size:1.2rem}
+ .linha .vai{grid-column:auto;justify-self:end;font-size:0;padding:12px 14px;letter-spacing:0}.linha .vai::after{content:attr(data-c);font-size:.75rem;letter-spacing:.08em}
  .datas{gap:18px}.outra{margin-top:16px;padding:18px;gap:10px}.outra h3{font-size:1.3rem}.outra p{font-size:.95rem}
- .lado .mapas{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.lado .cartaz{flex:0 0 78%;scroll-snap-align:start}.lado .cartaz svg.m{height:210px}.lado .nota{font-size:.8rem;margin-top:6px}
- .nota{font-size:.82rem}.datas+.nota{display:none}
+ .lado .mapas{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.lado .cartaz{flex:0 0 78%;scroll-snap-align:start}.lado .cartaz svg.m{height:210px}.lado .nota{font-size:.85rem;margin-top:6px}
+ .nota{font-size:.9rem}.datas+.nota{display:none}
  .cro{flex-basis:62vw}.cro button{width:54px;height:54px;margin-left:-27px;font-size:1.2rem}.cro figcaption{font-size:1rem}
- .fim{min-height:44svh;padding:48px 22px}.fim h2{font-size:2.3rem}footer{padding:20px}
+ .prox{padding:12px 16px;gap:12px}.prox>span{display:none}.passos li{font-size:.95rem;padding:10px 12px}.faq summary{padding:15px 0;font-size:1rem}.lista .fn{display:inline}
+ .fixa{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .35s}.fixa.on{transform:none}.fixa a{text-align:center;text-decoration:none;border-radius:99px;padding:15px 10px;font:700 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;background:var(--m);color:var(--oliva2);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}.fixa a+a{background:var(--oliva2);color:var(--m)}
+ .fim{min-height:44svh;padding:48px 22px}.fim h2{font-size:2.3rem}footer{padding:20px 20px 90px}
 }
 .abre{position:fixed;inset:0;z-index:100;background:var(--m);animation:sobe .65s .05s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}@keyframes sobe{to{transform:translateY(-101%)}}@media(prefers-reduced-motion:reduce){.abre{display:none}}
 </style></head>
 <body>
 <div class="abre" aria-hidden="true"></div>
-<header class="barra" id="barra"><a href="../">← Início</a><span class="aqui">Cursos presenciais</span><span class="dir"><a class="lng" href="en/">EN</a><a class="ir" href="#calendario">Calendário</a></span></header>
+<header class="barra" id="barra"><a href="../">← Início</a><span class="aqui">Cursos presenciais</span><span class="dir"><a class="lng" href="en/">EN</a><a class="ir" href="#calendario">Datas</a></span></header>
 
 <section class="hero"><video src="../videos/porta-presencial.mp4" poster="../videos/porta-presencial.jpg" autoplay muted loop playsinline></video>
- <div class="wrap rev" style="width:100%"><span class="lab">Estados Unidos e Europa</span>
+ <div class="wrap rev" style="width:100%"><span class="lab">Método Trancista Academy</span>
  <h1 class="caps">Cursos <span class="it">presenciais</span> de tranças</h1>
- <p>Dois dias de aula com a Rafa: você aprende o método, treina com a professora ao seu lado e sai com a técnica na mão.</p>
+ <p>Dois dias de aula com a Rafa, nos Estados Unidos e na Europa: fundamentos, prática com a professora ao seu lado e acabamento profissional.</p>
  <div class="par"><a class="pill" href="#calendario">Ver o calendário</a><a class="pill l" href="#cursos">Conhecer os cursos</a></div>
  <div class="fatos"><div>+6 mil<span>alunas</span></div><div>+10<span>países</span></div><div>2 dias<span>de aula e prática</span></div><div>Do zero<span>ao avançado</span></div></div></div></section>
 
+<nav class="prox" aria-label="Próximas turmas"><span>Próximas turmas</span><div id="prox"></div></nav>
+
 <section class="sec solida" id="metodo"><div class="wrap">
- <div class="cab rev"><span class="lab">O método</span><h2 class="caps">Veja como é a aula <span class="it">por dentro</span></h2><p>Trechos reais das nossas turmas. Toque numa etapa para ver como ela é ensinada.</p></div>
+ <div class="cab rev"><span class="lab">Por dentro da aula</span><h2 class="caps">O método em <span class="it">5 fundamentos</span></h2><p>Trechos reais das nossas turmas. Toque num fundamento para ver como ele é ensinado.</p></div>
  <div class="player"><div class="tela rev"><div class="barras" id="barras"></div><div class="cap" id="cap"></div><video id="pv" muted playsinline preload="metadata"></video><span class="onde" id="onde"></span></div>
  <div class="lista rev" id="lista"></div><p class="desc" id="desc"></p></div></div></section>
 
@@ -142,20 +156,30 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 <section class="sec cursos" id="cursos"><div class="wrap">
  <div class="cab rev"><span class="lab">4 cursos, os mesmos em todas as cidades</span><h2 class="caps">Qual curso é <span class="it">para você?</span></h2><p style="color:var(--oliva2)">Escolha o seu momento e veja o que você aprende em cada um.</p></div>
  <div class="pilulas rev" id="pil"></div><div class="curso rev" id="curso"></div>
- <div class="avisos rev"><div><b>Valores</b>Variam conforme a época, o formato e o número de vagas. Confirme pelo WhatsApp.</div><div><b>Datas e horários</b>As datas são fixas. Os horários são flexíveis, conforme o curso e a sua disponibilidade.</div><div><b>Dia de semana?</b>Fale com a Rafa pelo WhatsApp para conferir a disponibilidade.</div></div>
 </div></section>
 
 <div class="fita inv" aria-label="Mensagens das alunas"><div class="rola" id="fita2"></div></div>
 
 <section class="sec cal" id="calendario"><div class="wrap">
  <div class="cab rev"><span class="lab">Calendário 2027</span><h2 class="caps">Escolha a sua <span class="it">turma</span></h2></div>
+ <ol class="passos rev"><li><b>1</b>Escolha a cidade e o curso</li><li><b>2</b>Fale com a Rafa no WhatsApp</li><li><b>3</b>Reserve com um sinal de 30%</li></ol>
  <div class="datas"><div><div class="agenda" id="ag"></div>
  <div class="outra rev"><div><h3 class="caps">Sua cidade <span class="it">não está na lista?</span></h3><p>Entre em contato para saber sobre as próximas datas na sua cidade.</p></div><a class="pill esc" id="outra" target="_blank" rel="noopener">Falar com a Rafa&nbsp;→</a></div></div>
  <div class="lado"><div class="mapas rev" id="mapas"></div><p class="nota" id="legenda">Mais de 10 países onde já dei aula. Toque num pin.</p></div></div>
  <p class="nota rev" style="margin-top:24px">Europa: as turmas acontecem em abril e maio de 2027, a partir do primeiro fim de semana de abril. Entre na lista de espera para receber as datas primeiro.</p>
 </div></section>
 
-
+<section class="sec duv" id="duvidas"><div class="wrap">
+ <div class="cab rev"><span class="lab">Antes de reservar</span><h2 class="caps">Perguntas <span class="it">frequentes</span></h2></div>
+ <div class="faq rev">
+  <details><summary>Recebo certificado?</summary><p>Sim. Todos os cursos presenciais dão certificado.</p></details>
+  <details><summary>Preciso levar material ou modelo?</summary><p>Não. O material e a modelo da prática já estão incluídos.</p></details>
+  <details><summary>Em que idioma é a aula?</summary><p>Em português, espanhol ou inglês.</p></details>
+  <details><summary>Como faço a reserva?</summary><p>Fale com a Rafa no WhatsApp e reserve a sua vaga com um sinal de 30%.</p></details>
+  <details><summary>Qual é o investimento?</summary><p>Varia conforme a cidade, a época, o formato e o número de vagas. A Rafa confirma o valor na moeda do seu país pelo WhatsApp.</p></details>
+  <details><summary>Quais são os horários?</summary><p>As datas são fixas. Os horários são flexíveis, conforme o curso e a sua disponibilidade.</p></details>
+  <details><summary>Posso fazer em dia de semana?</summary><p>Fale com a Rafa pelo WhatsApp para conferir a disponibilidade.</p></details>
+ </div></div></section>
 
 <section class="sec" id="vozes" style="background:var(--creme)"><div class="wrap"><div class="cab rev"><span class="lab">Crônicas da sala de aula</span><h2 class="caps">As histórias <span class="it">das alunas</span></h2><p>Episódios completos, com elas contando. Toque para assistir.</p></div>
 <div class="cronicas">
@@ -167,6 +191,7 @@ p{max-width:36em;line-height:1.62}.lab{font:600 .76rem/1.5 var(--sans);letter-sp
 <section class="fim"><video src="../videos/porta-presencial.mp4" poster="../videos/porta-presencial.jpg" autoplay muted loop playsinline preload="none"></video>
  <div class="rev"><h2 class="caps">Garanta a sua vaga <span class="it">em 2027</span></h2><div class="par" style="justify-content:center"><a class="pill" href="#calendario">Escolher a minha turma</a><a class="pill l" id="fw">Falar com a Rafa</a></div></div></section>
 <footer><a href="../">← Todas as formas de aprender com a Rafa</a></footer>
+<div class="fixa" id="fixa"><a href="#calendario">Ver datas</a><a id="fz" target="_blank" rel="noopener">WhatsApp</a></div>
 
 <script src="../assets/mapa.js"></script>
 <script>
@@ -180,23 +205,23 @@ const CL=[['Divisão em 360°','../videos/aula/divisao-360','A cabeça é um olh
 ['Camuflagem','../videos/aula/metodo-proporcao','O dedo passa liso, sem levar cabelo da mecha do meio. Assim a camuflagem fica limpa até o fim.','Turma de Milão'],
 ['Proporção','../videos/aula/proporcao-nuca','Métricas simétricas: se aqui tem três dedos, atrás tem três dedos. E da metade para trás a trança afunila, porque a nuca é menor.','Turma de setembro de 2025']];
 const pv=$('pv');let ci=0;$('barras').innerHTML=CL.map(()=>'<i><b></b></i>').join('');
-$('lista').innerHTML=CL.map((c,i)=>`<button data-i="${i}"><span class="n">${i+1}</span><div><h3>${c[0]}</h3><p>${c[2]}</p></div></button>`).join('');
+$('lista').innerHTML=CL.map((c,i)=>`<button data-i="${i}"><span class="n">${i+1}</span><div><h3><i class="fn">${i+1} · </i>${c[0]}</h3><p>${c[2]}</p></div></button>`).join('');
 function tocar(i){ci=i;const c=CL[i];pv.src=c[1]+'.mp4';pv.poster=c[1]+'.jpg';pv.play().catch(()=>{});$('cap').textContent=c[0];$('onde').textContent=c[3];$('desc').textContent=c[2];[...$('lista').children].forEach((b,j)=>b.classList.toggle('on',i==j));[...$('barras').children].forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0')}
 pv.ontimeupdate=()=>{$('barras').children[ci].firstChild.style.width=(pv.currentTime/pv.duration*100)+'%'};pv.onended=()=>tocar((ci+1)%CL.length);
 $('lista').onclick=e=>{const b=e.target.closest('button');if(b)tocar(+b.dataset.i)};$('barras').onclick=e=>{const i=[...$('barras').children].indexOf(e.target.closest('i'));if(i>=0)tocar(i)};
 tocar(0);
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?pv.play().catch(()=>{}):pv.pause()),{threshold:.3}).observe(pv);
 const CUR=[
-{p:'Do zero à primeira trança',q:'Curso básico',n:'Curso básico',t:'Do zero à primeira trança',t2:'curso básico',sub:'Para quem nunca trançou e quer começar do jeito certo, com a técnica e os fundamentos.',h:'12 horas, ou 15 horas com prática em modelo',l:['Conceitos de trança e primeiros passos no mercado','Manuseio de materiais e produtos','Divisões e repartições básicas','Nagô com e sem alimentação','Tranças soltas: knotless, gypsy e twists','Camuflagem e finalização'],v:'../videos/curso-especializacao'},
-{p:'Refine a sua técnica',q:'Especialização',n:'Especialização',t:'Refine a sua técnica',t2:'especialização para quem já trança',sub:'Corrigimos a técnica que você já usa e levamos o seu trabalho para outro nível.',h:'12 horas, em 2 dias',l:['Dia 1: correção dos fundamentos (camuflagem, finalização e alimentação)','Nagôs e tranças soltas','Dia 2: prática em modelo','Repartições e desenhos mais elaborados'],v:'../videos/caderno-zero'},
-{p:'Nagô e desenho masculino',q:'Para barbeiros e trancistas',n:'Tranças masculinas',t:'Nagô e desenho masculino',t2:'para barbeiros e trancistas',sub:'Para quem atende o público masculino e quer dominar as técnicas para homens.',h:'10 horas, ou 15 horas com prática em modelo',l:['Nagô simples e nagô desenhada','Nagô com alimentação','Barrel twists','Desenhos e simetria'],v:'../videos/curso-masculino'},
-{p:'Trance você mesma',q:'Curso de autotrança',n:'Autotrança',t:'Trance você mesma',t2:'curso de autotrança',sub:'Para quem quer aprender a se trançar, com os movimentos certos para o seu cabelo.',h:'10 horas, em 2 dias',l:['Dia 1: fundamentos e movimentos básicos','Dia 2: prática'],img:'../img/detalhe-maos.jpg'}];
+{p:'Do zero à primeira trança',q:'Curso básico',n:'Curso básico',t:'Do zero à primeira trança',t2:'curso básico',sub:'Para quem nunca trançou e quer começar do jeito certo, com a técnica e os fundamentos.',h:'12 h · ou 15 h com modelo',l:['Conceitos de trança e primeiros passos no mercado','Manuseio de materiais e produtos','Divisões e repartições básicas','Nagô com e sem alimentação','Tranças soltas: knotless, gypsy e twists','Camuflagem e finalização'],v:'../videos/curso-especializacao'},
+{p:'Refine a sua técnica',q:'Especialização',n:'Especialização',t:'Refine a sua técnica',t2:'especialização para quem já trança',sub:'Corrigimos a técnica que você já usa e levamos o seu trabalho para outro nível.',h:'12 h · em 2 dias',l:['Dia 1: correção dos fundamentos (camuflagem, finalização e alimentação)','Nagôs e tranças soltas','Dia 2: prática em modelo','Repartições e desenhos mais elaborados'],v:'../videos/caderno-zero'},
+{p:'Nagô e desenho masculino',q:'Para barbeiros e trancistas',n:'Tranças masculinas',t:'Nagô e desenho masculino',t2:'para barbeiros e trancistas',sub:'Para quem atende o público masculino e quer dominar as técnicas para homens.',h:'10 h · ou 15 h com modelo',l:['Nagô simples e nagô desenhada','Nagô com alimentação','Barrel twists','Desenhos e simetria'],v:'../videos/curso-masculino'},
+{p:'Trance você mesma',q:'Curso de autotrança',n:'Autotrança',t:'Trance você mesma',t2:'curso de autotrança',sub:'Para quem quer aprender a se trançar, com os movimentos certos para o seu cabelo.',h:'10 h · em 2 dias',l:['Dia 1: fundamentos e movimentos básicos','Dia 2: prática'],img:'../img/detalhe-maos.jpg'}];
 $('pil').innerHTML=CUR.map((c,i)=>`<button data-i="${i}">${c.p}<span>${c.q}</span></button>`).join('');
 function curso(i){const c=CUR[i];[...$('pil').children].forEach((b,j)=>b.classList.toggle('on',i==j));
- $('curso').innerHTML=`<div class="tx"><i class="furos"></i><span class="lab">${c.q}</span><h3 class="caps">${c.t}<span class="it">${c.t2}</span></h3><p class="sub">${c.sub}</p><span class="h">${c.h}</span><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="pill esc" href="${INT('Oi Rafa, quero saber sobre o curso '+c.n.toLowerCase())}" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp&nbsp;→</a></div><div class="foto">${c.v?`<video src="${c.v}.mp4" poster="${c.v}.jpg" autoplay muted loop playsinline></video>`:`<img src="${c.img}" alt="">`}</div>`}
+ $('curso').innerHTML=`<div class="tx"><i class="furos"></i><span class="lab">${c.q}</span><h3 class="caps">${c.t}<span class="it">${c.t2}</span></h3><p class="sub">${c.sub}</p><span class="h">${c.h}</span><b class="sai">Você sai sabendo:</b><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="pill esc" href="${INT('Oi Rafa, quero saber sobre o curso '+c.n.toLowerCase())}" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp&nbsp;→</a></div><div class="foto">${c.v?`<video src="${c.v}.mp4" poster="${c.v}.jpg" autoplay muted loop playsinline></video>`:`<img src="${c.img}" alt="">`}</div>`}
 $('pil').onclick=e=>{const b=e.target.closest('button');if(b)curso(+b.dataset.i)};curso(0);
 const TURMAS=[['Los Angeles','23 e 24','janeiro'],['Dallas','30 e 31','janeiro'],['Houston','20 e 21','fevereiro'],['Orlando','27 e 28','fevereiro'],['Miami','13 e 14','março']];
-$('ag').innerHTML=TURMAS.map(([c,d,m])=>`<a class="linha rev" href="${INT('Oi Rafa, quero saber sobre o curso em '+c+' ('+d+' de '+m+')')}" target="_blank" rel="noopener"><span class="d">${d}<small>${m} · 2027</small></span><span class="c">${c}</span><span class="vai">Quero a vaga →</span></a>`).join('')+`<a class="linha eu rev" href="${INT('Oi Rafa, quero entrar na lista de espera das turmas da Europa em 2027')}" target="_blank" rel="noopener"><span class="d">Abril e maio<small>2027</small></span><span class="c">Europa</span><span class="vai">Lista de espera →</span></a>`;
+$('ag').innerHTML=TURMAS.map(([c,d,m])=>`<a class="linha rev" href="${INT('Oi Rafa, quero saber sobre o curso em '+c+' ('+d+' de '+m+')')}" target="_blank" rel="noopener"><span class="d">${d}<small>${m} · 2027</small></span><span class="c">${c}</span><span class="vai" data-c="Reservar">Reservar minha vaga →</span></a>`).join('')+`<a class="linha eu rev" href="${INT('Oi Rafa, quero entrar na lista de espera das turmas da Europa em 2027')}" target="_blank" rel="noopener"><span class="d">Abril e maio<small>2027</small></span><span class="c">Europa</span><span class="vai" data-c="Lista de espera">Lista de espera →</span></a>`;
 const F3=(a,b,c,h)=>h?`<path fill="${a}" d="M0 0h60v13.4H0z"/><path fill="${b}" d="M0 13.3h60v13.4H0z"/><path fill="${c}" d="M0 26.6h60V40H0z"/>`:`<path fill="${a}" d="M0 0h20v40H0z"/><path fill="${b}" d="M20 0h20v40H20z"/><path fill="${c}" d="M40 0h20v40H40z"/>`;
 const B=[
 ['Brasil','<path fill="#009B3A" d="M0 0h60v40H0z"/><path fill="#FEDF00" d="M30 4l25 16-25 16L5 20z"/><circle cx="30" cy="20" r="9" fill="#002776"/><path d="M21.5 18c6-2 12-.5 17 3.5" stroke="#fff" stroke-width="1.8" fill="none"/>'],
@@ -232,6 +257,10 @@ document.querySelectorAll('.cro').forEach(f=>{const v=f.querySelector('video'),b
  b.onclick=()=>{document.querySelectorAll('.cro video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.play();f.classList.add('on-play')};
  v.onpause=()=>{if(!v.seeking)f.classList.remove('on-play')};v.onplay=()=>{f.classList.add('on-play');document.querySelectorAll('.cro video').forEach(o=>{if(o!==v)o.pause()})}});
 new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.pause()}),{threshold:.2}).observe&&document.querySelectorAll('.cro video').forEach(v=>new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&!v.paused)v.pause()}),{threshold:.2}).observe(v));
+$('prox').innerHTML=TURMAS.map(([c,d,m],i)=>`<a href="#calendario" data-i="${i}"><b>${c}</b>${d.replace(' e ','–')} ${m.slice(0,3)}</a>`).join('')+`<a href="#calendario" data-i="${TURMAS.length}"><b>Europa</b>abr–mai</a>`;
+$('prox').onclick=e=>{const a=e.target.closest('a');if(!a)return;const l=$('ag').children[+a.dataset.i];document.querySelectorAll('.linha.sel').forEach(x=>x.classList.remove('sel'));setTimeout(()=>{l.classList.add('sel');l.scrollIntoView({behavior:'smooth',block:'center'})},10);e.preventDefault()};
+$('fz').href=INT('Oi Rafa, quero saber sobre os cursos presenciais');
+addEventListener('scroll',()=>$('fixa').classList.toggle('on',scrollY>innerHeight*.9&&innerHeight+scrollY<document.body.scrollHeight-260),{passive:true});
 $('outra').href=INT('Oi Rafa, quero saber sobre as próximas turmas na minha cidade: ');
 /* quebras de linha: palavra curta nunca fica sozinha no fim */
 (function cola(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,.fita')?2:1});let n;while(n=w.nextNode()){n.nodeValue=n.nodeValue.replace(/(^|\s)(a|e|é|o|as|os|um|de|da|do|das|dos|em|no|na|ou|se|já|sua|seu|mais) (?=\S)/gi,'$1$2\u00a0')}})();
