@@ -61,52 +61,16 @@ svg.risco path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffs
 }
 @media(max-width:620px){.porta h2{margin-bottom:.35em}.porta .tx>p{display:block!important;white-space:nowrap;font-size:min(3.6vw,.92rem);margin-bottom:12px}}
 @media(min-width:860px){.porta h2{font-size:clamp(2rem,3.7vw,3.7rem);white-space:nowrap}.porta h2 .it{display:block}}
-/* ── faixa ── */
-.faixa{background:var(--pe);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:3}
-.corre{display:flex;width:max-content;animation:corre 40s linear infinite}
-.corre span{font:500 clamp(1.1rem,2.4vw,1.6rem)/1 var(--serif);font-variation-settings:'opsz' 22;letter-spacing:0;white-space:nowrap;padding:0 20px}
-.corre span::after{content:"✦";margin-left:40px;font-size:.7em}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* ── 2 · LOUSA ── */
 .lousa{padding:clamp(70px,9vw,110px) 0;color:#FFF8EC;background-color:var(--terra);background-image:var(--ruido),radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.12),transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(60,25,5,.28),transparent 60%)}
 .lousa h2{font-size:clamp(2.2rem,6vw,4.4rem);margin:.2em 0 .15em}
 .lousa .lab{color:var(--pe)}
-.chamada{display:grid;grid-template-columns:1fr;gap:0;margin:26px 0 30px;border-top:1px solid rgba(255,248,236,.35)}
-@media(min-width:860px){.chamada{grid-template-columns:1fr 1fr;column-gap:40px}}
-.ficha{font:600 1rem/1.3 var(--sans);color:#FFF8EC;background:transparent;border:0;border-bottom:1px solid rgba(255,248,236,.35);border-radius:0;padding:14px 4px;min-height:52px;cursor:pointer;text-align:left;transition:background .25s,padding .25s}
-.ficha:hover{background:rgba(255,248,236,.08)}
-.ficha[aria-pressed=true]{background:#FFF8EC;color:var(--cafe);border-radius:10px;padding-left:12px}
-.caderno{position:relative;display:grid;background:var(--papel);color:var(--cafe);border-radius:10px 24px 24px 10px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(40,15,0,.65);min-height:470px}
-@media(min-width:860px){.caderno{grid-template-columns:1fr 1fr}}
-.folha{padding:34px 24px 34px 54px;position:relative;background:repeating-linear-gradient(var(--papel) 0 31px,#E6DAC4 31px 32px)}
-.folha::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:rgba(184,90,34,.5)}
-.furos{position:absolute;left:9px;top:20px;bottom:20px;width:13px;background:radial-gradient(circle,var(--terra) 0 5.5px,transparent 6px) 0 0/13px 44px}
-.folha h3{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:.15em 0 .5em}
-.folha .lab{color:var(--terra)}
-.folha ul{list-style:none;padding:0;margin:0 0 26px}
-.folha li{display:flex;gap:12px;align-items:flex-start;line-height:32px;font-size:1rem}
-.folha li svg{flex:0 0 24px;height:24px;margin-top:3px;color:var(--terra)}
-.folha li svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:risca .6s forwards}
-@keyframes risca{to{stroke-dashoffset:0}}
-.colada{position:relative;min-height:320px;padding:30px;display:grid;place-items:center;background:#F4ECDB}
-.polar{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 22px 40px -20px rgba(58,42,31,.55);transform:rotate(2.5deg);width:min(100%,340px);animation:cola .55s cubic-bezier(.2,1.4,.4,1)}
-@keyframes cola{from{transform:rotate(-6deg) scale(.86);opacity:0}}
-.polar img,.polar video{width:100%;aspect-ratio:4/4.4;object-fit:cover}
-/* chamada: lista de presença */
-.ficha{position:relative;display:flex;gap:10px;align-items:center}
-.ficha i{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:600 .8rem/1 var(--sans)}
-.ficha[aria-pressed=true] i{background:var(--terra);border-color:var(--terra);color:#fff}
-.ficha[aria-pressed=true]::after{content:"presente ✓";position:absolute;right:8px;top:50%;margin-top:-.9em;font:700 .75rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--cafe);background:var(--pe);border:1.5px solid var(--cafe);border-radius:5px;padding:2px 7px;white-space:nowrap;animation:carimbo .45s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes carimbo{from{opacity:0;transform:scale(2.2) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
-.ficha[aria-pressed=true]{padding-right:110px}
-.caderno>div{animation:none}.caderno.vira{animation:vira .55s cubic-bezier(.3,.8,.3,1)}
-@keyframes vira{0%{transform:perspective(1200px) rotateY(-14deg) scale(.97);opacity:.4}100%{transform:none;opacity:1}}
-.giz{display:flex;align-items:flex-end;gap:10px;margin:22px 0 -14px;color:var(--pe)}.giz span{font:500 1rem var(--sans)}.giz svg{width:54px;height:36px}
-.polar figcaption{font:400 .85rem var(--maq);text-align:center;margin-top:10px}.colada .polar{padding-bottom:36px}
+.polar{position:relative;background:#fff;padding:12px 12px 14px;box-shadow:0 22px 40px -20px rgba(58,42,31,.55)}
+.polar img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.polar figcaption{font:400 .9rem var(--maq);text-align:center;margin-top:10px}
 .fita{position:absolute;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:rgba(255,184,150,.88);transform:rotate(-4deg)}
-
-@media(max-width:859px){.colada{order:-1;min-height:0;padding:30px 24px 18px}.colada .polar{width:min(100%,230px)}.colada .polar video,.colada .polar img{aspect-ratio:1}.chamada{margin:24px 0 22px}}
 
 /* ── 3 · MURAL ── */
 .mural{padding:clamp(70px,9vw,110px) 0;background-color:var(--creme);background-image:var(--ruido);overflow:hidden}
@@ -139,37 +103,43 @@ mark{background:linear-gradient(transparent 55%,var(--pe) 55% 93%,transparent 93
 .varal span{font:500 .75rem/1.2 var(--sans);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.varal{overflow-x:auto}}
 
-/* ── fecho com vídeo ── */
-.fim{position:relative;isolation:isolate;min-height:80svh;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 22px;overflow:hidden}
-.fim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(50,30,18,.58)}
-.fim h2{font-size:clamp(2.4rem,8vw,6.2rem);max-width:11em;margin:0 auto .55em;text-shadow:0 2px 26px rgba(30,20,14,.6)}
-.par{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 footer{background:var(--pe);text-align:center;padding:40px 22px}footer .logo-pe{display:block;height:84px;width:auto;margin:0 auto 4px}
 .contatos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px auto 0;max-width:40em}.contatos a{color:var(--cafe);text-decoration:none;font:600 .95rem var(--sans);border-bottom:1.5px solid var(--terra);padding:6px 0}.contatos small{display:block;font:500 .75rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
 .pontos{display:none}
 .flutua{position:fixed;right:16px;bottom:16px;z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}.flutua.on{opacity:1;pointer-events:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}svg.risco path,.folha li svg path{stroke-dashoffset:0}mark{background-size:100% 100%}}
-@media(max-width:375px){.ficha{font-size:.86rem!important;gap:8px}}
 /* ── CELULAR: compacto ── */
 @media(max-width:620px){
  .lousa,.mural,.prof{padding:40px 0}.lousa h2,.mural h2{font-size:1.9rem}.lousa .lab,.mural .lab,.prof .lab{font-size:.75rem}
- .giz{margin:12px 0 -8px}.giz span{font-size:1rem}.giz svg{width:38px;height:26px}
- .chamada{margin:18px 0 16px}.ficha{padding:12px 4px;min-height:48px;font-size:.95rem}.ficha[aria-pressed=true]{padding:12px 6px 12px 10px}.ficha[aria-pressed=true]::after{display:none}.ficha{font-size:.92rem;letter-spacing:-.01em}
- .caderno{min-height:0}.colada{padding:22px 20px 12px}.colada .polar{width:min(100%,200px)}
- .folha{padding:18px 16px 20px 42px;background:var(--papel)}.folha::before{left:28px}.furos{left:7px}.folha h3{font-size:1.4rem;margin:.1em 0 .4em}.folha ul{margin-bottom:16px}.folha li{line-height:1.35;padding:.25em 0;font-size:.93rem}.folha li svg{flex-basis:20px;height:20px;margin-top:0}
  /* mural: passa com o dedo, em vez de empilhar */
  .pontos{display:flex;justify-content:center;gap:8px;margin-top:4px}.pontos i{width:8px;height:8px;border-radius:50%;background:rgba(58,42,31,.25);transition:background .2s,width .2s}.pontos i.on{background:var(--terra);width:22px;border-radius:4px}
  .mural .nota{display:none}.cortica{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:18px -22px 0;padding:14px 22px 20px;align-items:flex-start}.peca{flex:0 0 58vw;scroll-snap-align:center}.peca.msg{flex-basis:70vw}
  .prof .g{gap:22px}.prof .polar{width:200px}.prof h2{font-size:1.75rem;margin:.2em 0 .5em}.prof p{font-size:.97rem;line-height:1.55}.num{margin-top:14px;gap:34px}.num div{font-size:2.3rem}
  .fim{min-height:46svh;padding:48px 22px}.fim h2{font-size:2.2rem}footer{padding:24px}
 }
+
+/* ── ENTRADA ENXUTA (29/12): três grupos, letras maiores ── */
+:root{--terra-t:#96450F}
+.lab{font-size:.84rem;letter-spacing:.1em}.prof .lab,.mural .lab,.num small,.contatos small{color:var(--terra-t)}.num small,.contatos small{font-size:.84rem;letter-spacing:.08em}
+.pill,.porta .pill{font-size:.95rem;letter-spacing:0;text-transform:none;padding:1em 1.5em}.en-btn{font-size:.86rem;letter-spacing:0;text-transform:none}
+.peca figcaption{font-size:.86rem}
+.grupos{display:grid;gap:22px;margin-top:34px}.grupo{display:flex;flex-direction:column;background:var(--papel);color:var(--cafe);border-radius:20px;overflow:hidden}
+.ft{aspect-ratio:4/3;overflow:hidden}.ft img,.ft video{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cx{padding:24px 24px 12px}.cx h3{font-size:1.9rem;margin-bottom:.5em}
+.op{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(58,42,31,.2);text-decoration:none}
+.op b{display:block;font:600 1.05rem/1.3 var(--sans)}.op small{display:block;margin-top:4px;font:400 .95rem/1.45 var(--sans);color:var(--suave);text-wrap:balance}.op b,.prof p{text-wrap:balance}
+.op i{flex:0 0 9px;height:9px;margin-right:4px;border:solid var(--terra);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}.op:hover i{transform:translateX(4px) rotate(45deg)}.op:hover b{text-decoration:underline;text-underline-offset:4px}
+.op:focus-visible,.pill:focus-visible,.outra a:focus-visible{outline:3px solid var(--pe);outline-offset:3px}
+.outra{margin:30px 0 0;font-size:1.05rem;text-wrap:balance}.outra a{font-weight:600;text-underline-offset:4px}
+@media(min-width:860px){.grupos{grid-template-columns:repeat(3,1fr)}.cx{padding:22px 20px 10px}.cx h3{font-size:1.5rem}}@media(min-width:860px) and (max-width:1179px){.cx h3{min-height:2.2em}}
+@media(max-width:620px){.lousa .lab,.mural .lab,.prof .lab{font-size:.84rem}.grupos{gap:16px;margin-top:22px}.ft{aspect-ratio:16/10}.cx{padding:20px 20px 8px}.cx h3{font-size:min(6.6vw,1.6rem)}.porta .pill{font-size:.92rem;padding:.9em 1.3em}.en-btn{font-size:.84rem}}
 </style></head><body>
 
 <section class="entrada">
   <a class="en-btn" href="turmas/en/" hreflang="en"><span class="lg">Check info in </span>English →</a>
   <header class="topo"><img class="logo" src="img/marca/braidsrafa-branco.png" alt="BraidsRafa · Rafa Xavier" width="325" height="200"></header>
   <div class="portas">
-    <a class="porta" href="#lousa" data-casa><video src="videos/porta-online.mp4" poster="videos/porta-online.jpg" autoplay muted loop playsinline></video>
+    <a class="porta" href="#lousa"><video src="videos/porta-online.mp4" poster="videos/porta-online.jpg" autoplay muted loop playsinline></video>
       <div class="tx"><h2 class="caps">Quero aprender <span class="it">online</span></h2><p>Cursos, mentoria e formações para professoras.</p><span class="pill">Formações e treinamentos online →</span></div></a>
     <i class="divisa" aria-hidden="true"></i><i class="trancinha" aria-hidden="true"></i>
     <a class="porta" data-link="presencial"><video src="videos/porta-presencial.mp4" poster="videos/porta-presencial.jpg" autoplay muted loop playsinline></video>
@@ -177,24 +147,21 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .logo-pe{
   </div>
 </section>
 
-<div class="faixa"><div class="corre" id="corre"></div></div>
-
 <section class="prof"><div class="wrap g">
   <figure class="polar rev"><i class="fita"></i><img src="img/rafa-sorrindo.jpg" alt="Rafa Xavier sorrindo em aula"><figcaption>Rafa, a sua professora</figcaption></figure>
   <div class="rev"><span class="lab">Quem dá a aula</span>
     <h2 class="caps">Rafa Xavier, <span class="it"><mark>professora de tranças</mark></span></h2>
-    <p>Trancista e empresária. Fundadora da Trancista Academy, ensina tranças no Brasil, nos Estados Unidos e na Europa.</p>
+    <p>Trancista e empresária. Fundadora da Trancista Academy, ensina tranças no Brasil, nos Estados Unidos e na Europa, em português, inglês e espanhol.</p>
     <ul class="selos"><li>TEDx Speaker</li><li>Historiadora</li><li>Vencedora do Shark Tank Brasil Creators</li></ul>
     <div class="num"><div><span data-conta="6" data-pre="+" data-pos=" mil">+6 mil</span><small>alunas</small></div><div><span data-conta="10" data-pre="+">+10</span><small>países</small></div></div>
   </div></div>
 </div></section>
 
 <section class="lousa" id="lousa"><div class="wrap">
-  <span class="lab rev">Chamada da turma</span>
-  <h2 class="caps rev">Em que momento <span class="it">você está?</span></h2>
-  <div class="giz rev"><span>Responda à chamada: toque na sua</span><svg class="risco" viewBox="0 0 54 36" aria-hidden="true"><path pathLength="1" d="M3 8C24 2 40 10 38 30M30 23l8 8 7-10"/></svg></div>
-  <div class="chamada rev" id="chamada" role="group" aria-label="Escolha o seu momento"></div>
-  <div class="caderno rev" aria-live="polite"><div class="folha"><i class="furos"></i><div id="folha"></div></div><div class="colada" id="colada"></div></div>
+  <span class="lab rev">Formações e treinamentos online</span>
+  <h2 class="caps rev">O que você quer fazer?</h2>
+  <div class="grupos"><article class="grupo rev"><div class="ft"><video src="videos/caderno-zero.mp4" poster="videos/caderno-zero.jpg" autoplay muted loop playsinline></video></div><div class="cx"><h3 class="caps">Aprender a trançar</h3><a class="op" data-link="online"><span><b>Trancista Academy</b><small>Curso online de técnica, para fazer no seu ritmo.</small></span><i aria-hidden="true"></i></a><a class="op" data-link="passos"><span><b>Primeiros passos e marketing para trancistas</b><small>Para começar a atender e divulgar o seu trabalho.</small></span><i aria-hidden="true"></i></a></div></article><article class="grupo rev"><div class="ft"><img src="img/lisboa-certificado.jpg" alt="Alunas com o certificado em Lisboa" loading="lazy"></div><div class="cx"><h3 class="caps">Ser professora de tranças</h3><a class="op" data-link="professoras"><span><b>Formação de professoras de tranças</b><small>Para trancistas que querem montar o próprio curso. Lista de espera aberta.</small></span><i aria-hidden="true"></i></a></div></article><article class="grupo rev"><div class="ft"><img src="img/rafa-cliente.jpg" alt="Rafa atendendo uma cliente no salão" loading="lazy"></div><div class="cx"><h3 class="caps">Cuidar do meu salão</h3><a class="op" data-link="gestao"><span><b>Masterclass Planejamento 2027</b><small>Aula ao vivo no dia 10 de janeiro.</small></span><i aria-hidden="true"></i></a><a class="op" data-link="mentoria"><span><b>Mentoria Salão Inteligente</b><small>Agenda, financeiro, preço e estoque organizados.</small></span><i aria-hidden="true"></i></a></div></article></div>
+  <p class="outra rev">Prefere aula presencial? <a data-link="presencial">Veja as turmas nos Estados Unidos e na Europa.</a></p>
 </div></section>
 
 <section class="mural"><div class="wrap">
@@ -206,8 +173,6 @@ footer{background:var(--pe);text-align:center;padding:40px 22px}footer .logo-pe{
 
 
 
-<section class="fim"><video src="videos/porta-presencial.mp4" poster="videos/porta-presencial.jpg" autoplay muted loop playsinline preload="none"></video>
-  <div class="rev"><h2 class="caps">Por onde você <span class="it">quer começar?</span></h2><div class="par"><a class="pill" href="#lousa" data-casa>Formações e treinamentos online</a><a class="pill" data-link="presencial">Ver próximas turmas presenciais</a></div></div></section>
 <footer><img class="logo-pe" src="img/marca/braidsrafa.png" alt="BraidsRafa" width="324" height="200" loading="lazy"><p class="lab">Braids around the world</p>
   <div class="contatos"><a href="https://instagram.com/braidsrafa" target="_blank" rel="noopener"><small>Instagram</small>@braidsrafa</a><a id="ct-br" target="_blank" rel="noopener"><small>Cursos online</small>WhatsApp Brasil</a><a id="ct-int" target="_blank" rel="noopener"><small>Turmas EUA e Europa</small>WhatsApp turmas</a></div></footer>
 <div class="cortina" id="cortina" aria-hidden="true">Cursos presenciais</div>
@@ -226,22 +191,6 @@ const LINKS={
  passos:BR('Oi Rafa, quero saber sobre marketing e primeiros passos como trancista')};
 function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.dataset.link==='presencial'){a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();$('cortina').classList.add('on');setTimeout(()=>location.href=a.href,620)})}else if(a.dataset.link!=='professoras'){a.target='_blank';a.rel='noopener'}})}
 liga(document);
-$('corre').innerHTML=Array(4).fill(['+6 mil alunas','Mais de 10 países','Turmas nos Estados Unidos e na Europa','Aulas em português, inglês e espanhol','Aulas online']).flat().map(t=>`<span>${t}</span>`).join('');
-
-const M=[
- {b:'Trancista Academy · curso online',e:'Curso online · no seu ritmo',t:'Trancista Academy',l:['Técnica do fundamento ao acabamento','Aulas em vídeo e plantões de dúvidas ao vivo','Estude de onde estiver'],v:'porta-online',c:'aula de casa',k:'online',cta:'Conhecer o curso'},
- {b:'Formação de professoras de tranças',e:'Formação de professoras',t:'Em breve',l:['Para quem já trança','Para quem quer começar a dar aula','Lista de espera aberta'],img:'img/lisboa-certificado.jpg',c:'dia de certificado',k:'professoras',cta:'Conhecer a formação'},
- {b:'Cursos presenciais · EUA e Europa',e:'Turmas de 2 dias · 2027',t:'Os quatro cursos',l:['Do zero à primeira trança','Refine a sua técnica','Nagô e desenho masculino','Trance você mesma'],v:'porta-presencial',c:'dentro da turma',k:'presencial',cta:'Ver turmas e datas'},
- {b:'Primeiros passos e marketing para trancistas',e:'Para quem está começando',t:'Marketing e primeiros passos',l:['Para quem quer começar a atender','Para quem quer divulgar o próprio trabalho','Tire as suas dúvidas com a equipe'],v:'caderno-zero',c:'primeiras tranças',k:'passos',cta:'Falar com a equipe'},
- {b:'Gestão de salões de tranças',e:'Ao vivo · 10 de janeiro',t:'Planejamento 2027',l:['O ano do seu salão planejado numa tarde','Dinheiro, semana, clientes e posts organizados','Modelos prontos para preencher'],img:'img/rafa-cliente.jpg',c:'no salão',k:'gestao',cta:'Ver a masterclass'},
- {b:'Mentoria de negócios com a Rafa',e:'Mentoria 2027',t:'Salão Inteligente',l:['Monte o sistema com a Rafa em 3 meses de acompanhamento','Ou deixe o time implementar no seu salão','Agenda, financeiro, preço e estoque organizados'],img:'img/rafa-sorrindo.jpg',c:'com a Rafa',k:'mentoria',cta:'Conhecer a mentoria'}];
-const check='<svg class="risco" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13c3 2 5 4 6 6C13 11 17 7 22 3"/></svg>';
-function abre(i){const m=M[i];[...$('chamada').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('folha').innerHTML=`<span class="lab">${m.e}</span><h3 class="caps">${m.t}</h3><ul>${m.l.map((x,n)=>`<li>${check.replace('d=',`style="animation-delay:${.2+n*.28}s" d=`)}<span>${x}</span></li>`).join('')}</ul><a class="pill esc" data-link="${m.k}">${m.cta} →</a>`;
- $('colada').innerHTML=`<figure class="polar"><i class="fita"></i>${m.v?`<video src="videos/${m.v}.mp4" poster="videos/${m.v}.jpg" autoplay muted loop playsinline></video>`:`<img src="${m.img}" alt="">`}</figure>`;liga($('folha'));const cd=document.querySelector('.caderno');cd.classList.remove('vira');void cd.offsetWidth;cd.classList.add('vira')}
-$('chamada').innerHTML=M.map((m,i)=>`<button class="ficha" data-i="${i}"><i>${i+1}</i><span>${m.b}</span></button>`).join('');
-$('chamada').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.i)};abre(0);
-document.querySelectorAll('[data-casa]').forEach(a=>a.addEventListener('click',()=>abre(0)));
 
 const P=[['f','porto-turma','Porto'],['m','IMG_5539'],['f','paris-turma','Paris'],['m','IMG_5541'],['f','londres-turma','Londres'],['m','IMG_5543'],['f','dublin-turma','Dublin'],['m','IMG_0602'],['f','milao-turma','Milão'],['m','IMG_5544']];
 const R=[-3,2.5,1.5,-2,-1.5,3,2,-2.5,-1,1.5];
@@ -276,6 +225,6 @@ const li=(b,oculto)=>`<li${oculto?' aria-hidden="true"':''}><svg viewBox="0 0 60
 function conta(el){const f=+el.dataset.conta,t0=performance.now();(function q(t){const k=Math.min(1,(t-t0)/1400);el.textContent=(el.dataset.pre||'')+Math.round(f*(1-Math.pow(1-k,3)))+(el.dataset.pos||'');if(k<1)requestAnimationFrame(q)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('[data-conta]').forEach(conta);io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
-const fl=$('flutua');addEventListener('scroll',()=>{const l=$('lousa').getBoundingClientRect();fl.classList.toggle('on',scrollY>innerHeight&&(l.bottom<0||l.top>innerHeight)&&document.querySelector('.fim').getBoundingClientRect().top>innerHeight)},{passive:true});
+const fl=$('flutua');addEventListener('scroll',()=>{const l=$('lousa').getBoundingClientRect();fl.classList.toggle('on',scrollY>innerHeight&&(l.bottom<0||l.top>innerHeight)&&document.querySelector('footer').getBoundingClientRect().top>innerHeight)},{passive:true});
 </script>
 </body></html>
