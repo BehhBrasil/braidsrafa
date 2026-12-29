@@ -192,7 +192,7 @@ const LINKS={
 function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.dataset.link==='presencial'){a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();$('cortina').classList.add('on');setTimeout(()=>location.href=a.href,620)})}else if(a.dataset.link!=='professoras'){a.target='_blank';a.rel='noopener'}})}
 liga(document);
 
-const P=[['f','porto-turma','Porto'],['m','IMG_5539'],['f','paris-turma','Paris'],['m','IMG_5541'],['f','londres-turma','Londres'],['m','IMG_5543'],['f','dublin-turma','Dublin'],['m','IMG_0602'],['f','milao-turma','Milão'],['m','IMG_5544']];
+const P=[['f','londres-turma','Londres'],['m','IMG_5539'],['f','manchester-turma','Manchester'],['m','IMG_5541'],['f','paris-turma','Paris'],['m','IMG_5543'],['f','porto-turma','Porto'],['m','IMG_0602'],['f','dublin-aluna-tranca','Dublin'],['f','milao-turma','Milão']];
 const R=[-3,2.5,1.5,-2,-1.5,3,2,-2.5,-1,1.5];
 $('cortica').innerHTML=P.map(([t,n,c],i)=>t==='f'?`<figure class="peca foto rev" style="--r:${R[i]}deg"><img src="img/${n}.jpg" alt="Turma de ${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`:`<figure class="peca msg rev" style="--r:${R[i]}deg"><img src="img/prints/${n}.png" alt="Mensagem de uma aluna" loading="lazy"></figure>`).join('');
 $('ct-br').href=BR('Oi Rafa, vim pelo site');$('ct-int').href=INT('Oi Rafa, vim pelo site e quero saber sobre as turmas presenciais');
