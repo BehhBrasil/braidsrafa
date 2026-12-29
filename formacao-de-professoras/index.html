@@ -21,8 +21,8 @@ h1,h2{font-family:var(--serif);font-weight:500;font-variation-settings:'opsz' 22
 .barra{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;transition:background .3s}.barra.sol{background:rgba(244,205,184,.96)}
 .barra a{text-decoration:none;font:600 .95rem/1 var(--sans);background:var(--fundo);border-radius:99px;padding:.85em 1.2em}.barra .ir{background:var(--cacau);color:var(--m)}
 /* abertura */
-.hero{position:relative;background:#DDD9D5;overflow:hidden;min-height:min(100svh,820px);display:grid;align-items:center}
-.hero video{position:absolute;right:0;top:0;height:100%;width:80%;object-fit:cover;object-position:70% 60%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.hero{position:relative;background:var(--sal);overflow:hidden;min-height:min(100svh,820px);display:grid;align-items:center}
+.hero video{position:absolute;right:0;top:0;height:100%;width:46%;object-fit:cover;object-position:50% 40%}
 .hero .wrap{position:relative}.hero .nome{font-weight:600;margin-bottom:18px}.hero h1{max-width:7.2em;margin-bottom:24px}.hero h1+p{max-width:20.5em;margin-bottom:32px}
 /* história */
 .hist{overflow:hidden;background-color:var(--m)}.varal{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:58px}.varal::before{content:"";position:absolute;left:-50vw;right:-50vw;top:0;height:40px;background:var(--th) 0 0/44px 40px repeat-x;filter:drop-shadow(0 8px 7px rgba(42,26,18,.3))}
@@ -53,7 +53,7 @@ footer{background:var(--m);text-align:center;padding:44px 22px 30px}footer img{h
 .anima .g{opacity:0;animation:poe .3s calc(var(--i)*70ms) forwards}@keyframes poe{to{opacity:1}}
 @media(max-width:860px){
  body{font-size:1.06rem}.sec{padding:60px 0}h1{font-size:clamp(2.6rem,12vw,3.3rem)}h2{font-size:clamp(2.1rem,9.6vw,2.7rem)}h3{font-size:1.2rem}.cab{margin-bottom:32px}.cab p{margin-top:14px}.tr{height:32px;margin:-16px 0;background-size:35px 32px}
- .hero{display:block;min-height:0;background:var(--cacau);color:#fff}.hero video{position:relative;width:100%;height:56svh;object-position:66% 100%;-webkit-mask-image:none;mask-image:none}.hero::after{content:"";position:absolute;left:0;right:0;top:calc(56svh - 120px);height:121px;background:linear-gradient(transparent,var(--cacau))}.hero .wrap{z-index:2;padding:0 22px 52px;margin-top:-22px}.hero .nome{margin-bottom:12px;color:var(--m)}.hero h1{margin-bottom:16px}.hero h1+p{margin-bottom:26px}.hero .pill{background:var(--m);color:var(--cacau)}
+ .hero{display:block;min-height:0;background:var(--cacau);color:#fff}.hero video{position:relative;width:100%;height:56svh;object-position:50% 30%}.hero::after{content:"";position:absolute;left:0;right:0;top:calc(56svh - 120px);height:121px;background:linear-gradient(transparent,var(--cacau))}.hero .wrap{z-index:2;padding:0 22px 52px;margin-top:-22px}.hero .nome{margin-bottom:12px;color:var(--m)}.hero h1{margin-bottom:16px}.hero h1+p{margin-bottom:26px}.hero .pill{background:var(--m);color:var(--cacau)}
  .varal{grid-template-columns:1fr;gap:34px;padding:0}.varal::before{left:29%;right:auto;top:-10px;bottom:-80px;width:40px;height:auto;margin-left:-20px;background:var(--tv) 0 0/40px 44px repeat-y}
  .epoca{display:grid;grid-template-columns:56% 1fr;gap:18px;align-items:center}.foto{padding:8px 8px 12px}.foto::before{display:none}.epoca h3{font-size:2.2rem;margin:0 0 8px}.epoca p{font-size:1rem;line-height:1.42}
  .grade{display:grid;grid-template-columns:1fr;gap:16px}.item,.item:nth-child(n+4){grid-column:auto}.midia{height:216px}.item .tx{padding:18px 20px 22px}
@@ -69,7 +69,7 @@ footer{background:var(--m);text-align:center;padding:44px 22px 30px}footer img{h
 </style></head>
 <body>
 <header class="barra" id="barra"><a href="../">Início</a><a class="ir" data-lista>Lista de espera</a></header>
-<section class="hero"><video src="../videos/prof/orientando.mp4" poster="../videos/prof/orientando.jpg" autoplay muted loop playsinline></video>
+<section class="hero"><video src="../videos/prof/duas-alunas.mp4" poster="../videos/prof/duas-alunas.jpg" autoplay muted loop playsinline></video>
  <div class="wrap"><p class="nome">Formação de professoras de tranças</p><h1>Aprenda a dar aula de tranças</h1>
  <p>Uma formação para trancistas que querem montar o próprio curso e ensinar com segurança.</p><a class="pill" data-lista>Entrar na lista de espera</a></div></section>
 <div class="tr" aria-hidden="true"></div>
