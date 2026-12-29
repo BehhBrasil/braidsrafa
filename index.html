@@ -222,15 +222,15 @@ const LINKS={
  presencial:'turmas/', // página dos cursos presenciais (de lá, cada data vai ao WhatsApp)
  mentoria:'https://behhbrasil.github.io/mentoria-salao/mentoria.html',
  gestao:'https://behhbrasil.github.io/paginas/masterclass-2027/',
- professoras:BR('Oi Rafa, quero entrar na lista de espera da formação para professoras'),
+ professoras:'formacao-de-professoras/',
  passos:BR('Oi Rafa, quero saber sobre marketing e primeiros passos como trancista')};
-function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.dataset.link==='presencial'){a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();$('cortina').classList.add('on');setTimeout(()=>location.href=a.href,620)})}else{a.target='_blank';a.rel='noopener'}})}
+function liga(raiz){raiz.querySelectorAll('[data-link]').forEach(a=>{a.href=LINKS[a.dataset.link];if(a.dataset.link==='presencial'){a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();$('cortina').classList.add('on');setTimeout(()=>location.href=a.href,620)})}else if(a.dataset.link!=='professoras'){a.target='_blank';a.rel='noopener'}})}
 liga(document);
 $('corre').innerHTML=Array(4).fill(['+6 mil alunas','Mais de 10 países','Turmas nos Estados Unidos e na Europa','Aulas em português, inglês e espanhol','Aulas online']).flat().map(t=>`<span>${t}</span>`).join('');
 
 const M=[
  {b:'Trancista Academy · curso online',e:'Curso online · no seu ritmo',t:'Trancista Academy',l:['Técnica do fundamento ao acabamento','Aulas em vídeo e plantões de dúvidas ao vivo','Estude de onde estiver'],v:'porta-online',c:'aula de casa',k:'online',cta:'Conhecer o curso'},
- {b:'Formação de professoras de tranças',e:'Formação de professoras',t:'Em breve',l:['Para quem já trança','Para quem quer começar a dar aula','Lista de espera aberta'],img:'img/lisboa-certificado.jpg',c:'dia de certificado',k:'professoras',cta:'Entrar na lista'},
+ {b:'Formação de professoras de tranças',e:'Formação de professoras',t:'Em breve',l:['Para quem já trança','Para quem quer começar a dar aula','Lista de espera aberta'],img:'img/lisboa-certificado.jpg',c:'dia de certificado',k:'professoras',cta:'Conhecer a formação'},
  {b:'Cursos presenciais · EUA e Europa',e:'Turmas de 2 dias · 2027',t:'Os quatro cursos',l:['Do zero à primeira trança','Refine a sua técnica','Nagô e desenho masculino','Trance você mesma'],v:'porta-presencial',c:'dentro da turma',k:'presencial',cta:'Ver turmas e datas'},
  {b:'Primeiros passos e marketing para trancistas',e:'Para quem está começando',t:'Marketing e primeiros passos',l:['Para quem quer começar a atender','Para quem quer divulgar o próprio trabalho','Tire as suas dúvidas com a equipe'],v:'caderno-zero',c:'primeiras tranças',k:'passos',cta:'Falar com a equipe'},
  {b:'Gestão de salões de tranças',e:'Ao vivo · 10 de janeiro',t:'Planejamento 2027',l:['O ano do seu salão planejado numa tarde','Dinheiro, semana, clientes e posts organizados','Modelos prontos para preencher'],img:'img/rafa-cliente.jpg',c:'no salão',k:'gestao',cta:'Ver a masterclass'},
